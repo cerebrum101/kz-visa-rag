@@ -253,7 +253,7 @@ async function askProxy(q) {
     const r = await fetch(CFG.ask_url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, passage_ids: hits.map(h => h.idx), turnstile_token: TSTOKEN }),
+      body: JSON.stringify({ question: q, passage_ids: hits.map(h => h.id), turnstile_token: TSTOKEN }),
       signal: ctrl.signal,
     });
     if (r.status === 403) { $("status").textContent = "captcha required/expired - complete the check below and ask again. Showing quoted sources instead."; return false; }
