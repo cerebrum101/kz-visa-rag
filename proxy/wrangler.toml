@@ -4,11 +4,14 @@ compatibility_date = "2025-09-01"
 workers_dev = true
 
 [vars]
-GH_MODEL = "openai/gpt-4o-mini"
+AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"
 INDEX_URL = "https://cerebrum101.github.io/kz-visa-rag/index.json"
 ALLOW_ORIGIN = "https://cerebrum101.github.io"
-# Secret: wrangler secret put GITHUB_TOKEN   (any GitHub PAT; free Models tier)
+# Secret: wrangler secret put TURNSTILE_SECRET
 
 [[kv_namespaces]]
 binding = "RATE_KV"
 id = "00680b16ea0b4d18929f17e9802996b1"
+
+[ai]
+binding = "AI"

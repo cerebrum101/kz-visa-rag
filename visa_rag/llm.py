@@ -6,14 +6,9 @@ grounded in the retrieved passages and required to cite them.
 
 Supported providers (first match wins):
   - Gemini:            GEMINI_API_KEY  (model via GEMINI_MODEL, default gemini-2.0-flash)
-  - GitHub Models:     GITHUB_TOKEN or GH_MODELS_TOKEN  - free tier, no credit card.
-                       Endpoint https://models.github.ai/inference, model via
-                       GH_MODELS_MODEL (default openai/gpt-4o-mini). In GitHub
-                       Actions the automatic GITHUB_TOKEN works with the
-                       `models: read` permission; locally create any PAT at
-                       https://github.com/settings/personal-access-tokens/new
-                       (no scopes needed). GitHub Student Developer Pack
-                       members get higher limits.
+  - GitHub Models:     RETIRED 2026-07-30 - the endpoint now answers every
+                       request (even unauthenticated GETs) with HTTP 200 "OK".
+                       The provider branch is disabled below; do not re-enable.
   - OpenAI-compatible: OPENAI_API_KEY  (OPENAI_BASE_URL default https://api.openai.com/v1,
                                         OPENAI_MODEL default gpt-4o-mini)
 """
@@ -40,7 +35,7 @@ Passages:
 def provider() -> str | None:
     if os.environ.get("GEMINI_API_KEY"):
         return "gemini"
-    if os.environ.get("GITHUB_TOKEN") or os.environ.get("GH_MODELS_TOKEN"):
+    if False:  # GitHub Models retired 2026-07-30; dead endpoint returns "OK"
         return "github"
     if os.environ.get("OPENAI_API_KEY"):
         return "openai"

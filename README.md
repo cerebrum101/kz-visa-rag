@@ -6,9 +6,29 @@ pages, and the official visa application centres operating in the country (VFS G
 BLS, CVASC). Every answer cites the exact source passage it came from, with the URL and the date
 the page was snapshotted.
 
-**Live demo (static, runs fully client-side):** https://cerebrum101.github.io/kz-visa-rag/
+**Live demo:** https://cerebrum101.github.io/kz-visa-rag/ - retrieval runs client-side; questions
+without a precomputed answer go to a small always-on proxy (Cloudflare Worker) that answers with a
+live LLM call, protected by Turnstile CAPTCHA, per-IP and global daily caps (see "Live answer proxy").
 
 Ask in English or Russian. The corpus is multilingual (EN, RU, FR, IT, KO, ZH).
+
+## Live answer proxy
+
+The static demo answers from local retrieval first. For any other question it calls a small
+Cloudflare Worker (`proxy/worker.js`, deployed at `https://kz-visa-rag-ask.ataykimwork.workers.dev`)
+that composes a cited answer with Workers AI (`@cf/meta/llama-3.3-70b-instruct-fp8-fast`).
+
+Abuse and cost protection, all fail-closed:
+
+- **Turnstile CAPTCHA** (managed mode) verified server-side on every `/ask` call; no token, no answer.
+- **Per-IP limit:** 30 answers/hour (in-isolate best effort).
+- **Global daily cap:** 300 answers/day across all visitors, backed by Workers KV; a KV error
+  closes the endpoint rather than opening it.
+- **Provider-side hard cap:** Workers AI free tier is 10,000 neurons/day with no card attached,
+  so overage errors out - there is no billing path. If any layer trips, the demo falls back to
+  quoting the source passages directly and says why.
+- The worker only accepts passage IDs that exist in the published index, so it cannot be turned
+  into a general-purpose LLM proxy with arbitrary context.
 
 ## Why
 
@@ -37,7 +57,7 @@ The core runtime is **Python standard library only**. Re-fetching snapshots need
 
 - **Extractive (default, offline):** the strongest sentences from the top passages are quoted with
   numbered citations. No hallucination surface: every sentence is verbatim from a cited source.
-- **LLM-composed (optional):** set `GITHUB_TOKEN` (free [GitHub Models](https://github.com/marketplace/models)
+- **LLM-composed (live):** the demo's ask proxy calls [Cloudflare Workers AI](https://developers.cloudflare.com/workers-ai/) (free tier, no card). For offline/precomputed composition set `GEMINI_API_KEY` (free [Gemini API](https://ai.google.dev/) tier)
   tier - no credit card, any PAT works, higher limits with the GitHub Student Developer Pack),
   `GEMINI_API_KEY` or `OPENAI_API_KEY`, and the same passages are composed into a fluent answer
   under a strict prompt (cite every claim, answer only from the passages, say when the sources
@@ -72,9 +92,9 @@ data/sources.json ──> scripts/fetch_sources.py ──> data/snapshots/*.md  
 | `visa_rag/router.py` | Cost-aware routing: query complexity score routes simple questions to the free extractive path, multi-country/comparison questions to the LLM path (illustrative cost units: 1 vs 20) |
 | `visa_rag/cache.py` | Semantic answer cache: exact-normalized + cosine over hashed char-3-gram vectors, stamped with the index build date so a refreshed corpus invalidates stale answers |
 | `visa_rag/answer.py` | Sentence-level extraction with fee/duration/address intent boosts; citation numbering by retrieval rank |
-| `visa_rag/llm.py` | Optional Gemini / GitHub Models / OpenAI-compatible composition, strict grounding prompt |
+| `visa_rag/llm.py` | Optional Gemini / OpenAI-compatible composition, strict grounding prompt (GitHub Models provider disabled: service retired 2026-07-30) |
 | `scripts/check_updates.py` | Re-fetches every official source, diffs against the snapshots, logs changes to `data/updates.json` |
-| `scripts/precompute_answers.py` | Generates LLM answers for the known question set in CI (free GitHub Models tier) into `docs/answers.json` |
+| `scripts/precompute_answers.py` | Generates LLM answers for the known question set in CI into `docs/answers.json` when `GEMINI_API_KEY` is configured; skips cleanly otherwise |
 | `.github/workflows/update.yml` | The 24/7 monitor: every 6 hours re-checks all sources, rebuilds the index and demo, refreshes LLM answers, commits only on change |
 | `visa_rag/eval.py` | 32-question eval: retrieval@k hit rate + extract keyword coverage, CI-gated |
 | `visa_rag/serve.py` | Stdlib HTTP server: static demo + JSON API |
@@ -127,7 +147,7 @@ A scheduled GitHub Actions job (`update.yml`, every 6 hours, $0) re-fetches ever
 source, diffs the text against the stored snapshot, and appends any change to the updates feed
 shown on the demo page (`docs/updates.json`). That is how new fees, requirement changes and
 consulate announcements surface within hours instead of going stale. The same job refreshes the
-precomputed AI answers for the common question set using the free GitHub Models tier
+live AI answers via the Cloudflare Worker proxy (Workers AI free tier); precomputed answers when a Gemini key is configured in CI
 (`models: read` on the automatic `GITHUB_TOKEN`, no key or card needed). Note: GitHub pauses
 scheduled workflows after 60 days of repo inactivity - any commit re-arms them.
 
@@ -135,15 +155,15 @@ scheduled workflows after 60 days of repo inactivity - any commit re-arms them.
 
 | Option | Cost | How |
 | --- | --- | --- |
-| GitHub Models (default) | free | any PAT, or `GITHUB_TOKEN` in Actions; `GH_MODELS_MODEL` to switch models |
-| Student Developer Pack | free | higher GitHub Models limits + cloud credits if you outgrow the free tier |
+| Cloudflare Workers AI (live proxy) | free (10k neurons/day, no card) | no key needed; runs inside the Worker with the `AI` binding |
+| Gemini API (precompute, optional) | free tier | `GEMINI_API_KEY`; add as an Actions secret to regenerate `answers.json` |
 | Gemini / OpenAI-compatible | paid | `GEMINI_API_KEY`, or `OPENAI_API_KEY` (+ `OPENAI_BASE_URL` for proxies) |
 | Small model on a cheap VPS | ~$4/mo | point `OPENAI_BASE_URL` at your own vLLM/Ollama endpoint |
 
 ## Roadmap
 
 - [x] Scheduled re-fetch with diff detection and a "sources changed" feed (every 6h, Actions)
-- [x] Free LLM answers via GitHub Models, precomputed in CI and served by the static demo
+- [x] Live LLM answers via the Cloudflare Worker proxy (Workers AI free tier), CAPTCHA- and quota-protected
 - [ ] GraphRAG-style multi-hop index for comparison questions
 - [ ] Embedding retrieval (multilingual-e5) alongside BM25, hybrid fusion
 - [ ] On-demand LLM answering for arbitrary questions (needs a tiny always-on proxy, e.g. a free Cloudflare Worker holding the token - the static site alone cannot keep a secret)

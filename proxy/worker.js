@@ -7,7 +7,7 @@
 // passages can be sent to the model), and returns a grounded, cited answer.
 //
 // Env:
-//   GITHUB_TOKEN  (secret) - any PAT; free GitHub Models tier
+//   Workers AI binding - free tier, 10k neurons/day, no billing path
 //   GH_MODEL      (var)    - default "openai/gpt-4o-mini"
 //   INDEX_URL     (var)    - default the GitHub Pages index.json
 //   ALLOW_ORIGIN  (var)    - default "https://cerebrum101.github.io"
@@ -112,24 +112,23 @@ export default {
 
     const numbered = picked.map((p, i) =>
       `[${i + 1}] (${p.organisation}, fetched ${p.fetched}, ${p.url})\n${p.text}`).join("\n\n");
-    const model = env.GH_MODEL || "openai/gpt-4o-mini";
-    const r = await fetch("https://models.github.ai/inference/chat/completions", {
-      method: "POST",
-      headers: {
-        "Authorization": `Bearer ${env.GITHUB_TOKEN}`,
-        "Content-Type": "application/json",
-        "X-GitHub-Api-Version": "2022-11-28",
-      },
-      body: JSON.stringify({
-        model,
+    // Cloudflare Workers AI free tier: 10k neurons/day hard provider-side cap,
+    // no card and no billing path on the Free plan - overage just errors out.
+    const model = env.AI_MODEL || "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+    let out;
+    try {
+      out = await env.AI.run(model, {
         messages: [{ role: "user", content: PROMPT.replace("%s", question).replace("%s", numbered) }],
         max_tokens: 700,
-      }),
-    });
-    if (!r.ok) return Response.json({ error: "llm error " + r.status }, { status: 502, headers: cors(env) });
-    const out = await r.json();
+      });
+    } catch (e) {
+      return Response.json({ error: "ai unavailable: " + String(e && e.message || e).slice(0, 120) },
+        { status: 502, headers: cors(env) });
+    }
+    const text = (out && (out.response || out.result && out.result.response) || "").trim();
+    if (!text) return Response.json({ error: "ai returned no answer" }, { status: 502, headers: cors(env) });
     return Response.json({
-      answer: out.choices[0].message.content.trim(),
+      answer: text,
       model,
       sources: picked.map((p, i) => ({ n: i + 1, organisation: p.organisation, title: p.title, url: p.url, fetched: p.fetched })),
     }, { headers: cors(env) });
