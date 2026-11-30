@@ -99,7 +99,8 @@ def main() -> int:
             failed += 1
             print(f"error         {src['id']}  {type(exc).__name__}: {exc}", flush=True)
             continue
-        entry = {"date": today, "source_id": src["id"], "title": src["title"],
+        entry = {"date": today, "source_id": src["id"],
+                 "title": src.get("title") or src["org"],
                  "organisation": src["org"], "country": src["country"],
                  "url": src["url"], **stats}
         history["updates"] = [entry] + history.get("updates", [])
