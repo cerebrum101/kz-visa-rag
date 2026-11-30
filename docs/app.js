@@ -81,7 +81,7 @@ function search(query, k = 6) {
     return [i, s];
   });
   ranked.sort((a, b2) => b2[1] - a[1]);
-  return ranked.slice(0, k).map(([i, s]) => ({ ...DB.passages[i], score: s }));
+  return ranked.slice(0, k).map(([i, s]) => ({ ...DB.passages[i], score: s, idx: i }));
 }
 
 const INTENTS = [
@@ -167,11 +167,13 @@ const SAMPLES = [
 
 const $ = id => document.getElementById(id);
 let ANSWERS = null;
+let CFG = {};
 
 function normQ(s) { return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
 
 function boot() {
 fetch("answers.json").then(r => r.ok ? r.json() : null).then(a => { ANSWERS = a; }).catch(() => {});
+fetch("config.json").then(r => r.ok ? r.json() : {}).then(c => { CFG = c; }).catch(() => {});
 fetch("updates.json").then(r => r.ok ? r.json() : null).then(u => { if (u) renderUpdates(u); }).catch(() => {});
 fetch("index.json").then(r => r.json()).then(db => {
   DB = db;
@@ -194,6 +196,18 @@ $("f").addEventListener("submit", e => {
       .find(k => normQ(k) === normQ(q)) || ""];
     if (hit) { renderLLM(q, hit); return; }
   }
+  if (CFG.ask_url) {
+    $("status").textContent = "asking the AI (free GitHub Models tier)…";
+    askProxy(q).then(ok => { if (!ok) renderExtractive(q); })
+      .catch(() => renderExtractive(q));
+    return;
+  }
+  renderExtractive(q);
+});
+
+
+function renderExtractive(q) {
+  $("status").textContent = "";
   const res = compose(q);
   $("answer").innerHTML = "";
   $("sources").innerHTML = "";
@@ -217,8 +231,30 @@ $("f").addEventListener("submit", e => {
     d.innerHTML = `[${s.n}] ${s.org} — <a href="${s.url}" target="_blank" rel="noopener">${s.title}</a> <span class="meta">(snapshot ${s.fetched})</span>`;
     $("sources").appendChild(d);
   }
-});
+}
 
+async function askProxy(q) {
+  const hits = search(q, 6);
+  if (!hits.length) return false;
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 12000);
+  try {
+    const r = await fetch(CFG.ask_url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question: q, passage_ids: hits.map(h => h.idx) }),
+      signal: ctrl.signal,
+    });
+    if (!r.ok) return false;
+    const data = await r.json();
+    if (!data.answer) return false;
+    $("status").textContent = "";
+    renderLLM(q, { answer: data.answer, model: data.model, sources: data.sources.map(s => ({
+      n: s.n, organisation: s.organisation, org: s.organisation, title: s.title, url: s.url, fetched: s.fetched })) });
+    return true;
+  } catch { return false; }
+  finally { clearTimeout(timer); }
+}
 
 function renderLLM(q, hit) {
   $("answer").innerHTML = "";
