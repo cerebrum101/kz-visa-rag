@@ -5,7 +5,7 @@ url: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-ca
 organisation: "Government of Canada (IRCC)"
 country: "Canada"
 language: en
-fetched: 2026-12-01
+fetched: 2026-11-30
 tags: ["canada", "how-to-apply"]
 ---
 
@@ -301,35 +301,35 @@ Make sure one of the above situations doesn’t describe you.
 
 1. ### Gather the rest of the documents you might need You must include a [letter from a person or business inviting you to Canada](/en/immigration-refugees-citizenship/services/visit-canada/letter-invitation.html). It can confirm that your purpose for visiting Canada is valid.
 You must show proof of your relationship with the person or family member inviting you to Canada. This can include a copy of 
-  - a marriage certificate
-  - [Statutory Declaration of Common-Law Union (IMM 5409) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5409.html)
-  - a birth certificate
-  - an official document naming you as a parent
+   - a marriage certificate
+   - [Statutory Declaration of Common-Law Union (IMM 5409) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5409.html)
+   - a birth certificate
+   - an official document naming you as a parent
 You must submit the following documents with your visa application: 
-  - digital copy of Seaman’s Book
-  - digital copy of a signed [Letter of Invitation](/en/immigration-refugees-citizenship/services/visit-canada/letter-invitation.html) from a ship or port agent in Canada
-  - digital copy of an Introduction Letter from recruiter shipping agency or vessel owner
-  - digital copy of the employment contract
+   - digital copy of Seaman’s Book
+   - digital copy of a signed [Letter of Invitation](/en/immigration-refugees-citizenship/services/visit-canada/letter-invitation.html) from a ship or port agent in Canada
+   - digital copy of an Introduction Letter from recruiter shipping agency or vessel owner
+   - digital copy of the employment contract
 Your document checklist may include supporting documents such as the following: 
-  - [Family Information (IMM 5645) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html)
-  - [Use of a representative (IMM 5476)](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5476.html) (opens in a new tab) (if using an authorized representative)
-  - [Authority to Release Personal Information to a Designated Individual (IMM 5475) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5475.html) (opens in a new tab) (if authorizing information from your case file to be released to someone other than yourself)
+   - [Family Information (IMM 5645) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5645.html)
+   - [Use of a representative (IMM 5476)](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5476.html) (opens in a new tab) (if using an authorized representative)
+   - [Authority to Release Personal Information to a Designated Individual (IMM 5475) form](/en/immigration-refugees-citizenship/services/application/application-forms-guides/imm5475.html) (opens in a new tab) (if authorizing information from your case file to be released to someone other than yourself)
 ## Recommended documents
-  - Travel history
-  - If you’ve travelled to Canada or to other countries, this can show that you’ve been able to get a visa in the past. Proof of this includes copies of previous visas in your passport. ## Details to include Include a clear copy of 1 or more of the following: 
-    - your previous passports and/or visas (used within the last 10 years to travel outside your country)
-    - entry and exit stamps
-    - study and/or work permits that indicate your duration outside of your country
-    - expired or valid visas
+   - Travel history
+     If you’ve travelled to Canada or to other countries, this can show that you’ve been able to get a visa in the past. Proof of this includes copies of previous visas in your passport. ## Details to include Include a clear copy of 1 or more of the following: 
+     - your previous passports and/or visas (used within the last 10 years to travel outside your country)
+     - entry and exit stamps
+     - study and/or work permits that indicate your duration outside of your country
+     - expired or valid visas
 Submit this document with your visa application
-  - Itinerary
-  - Documents that show how long you plan to stay and what you’ll do in Canada. ## Details to include Include copies of any of the following: 
-    - flight details
-    - proof of accommodation
-    - registration for an event
+   - Itinerary
+     Documents that show how long you plan to stay and what you’ll do in Canada. ## Details to include Include copies of any of the following: 
+     - flight details
+     - proof of accommodation
+     - registration for an event
 Submit these with your visa application.
-  - Bank account statement
-  - This can help us understand if you have enough money to support yourself during your stay in Canada. ## Details to include **Bank name and contact**
+   - Bank account statement
+     This can help us understand if you have enough money to support yourself during your stay in Canada. ## Details to include **Bank name and contact**
 This allows us to contact your bank or financial institution with questions.
 **Proof it is your account**
 Your name and address on the statement show that the account is yours.
@@ -337,33 +337,33 @@ Your name and address on the statement show that the account is yours.
 At least 6 months of account details, including balances, helps us understand your
                 financial situation.
 Submit these with your visa application.
-  - Copy of your current immigration status
-  - If your country or territory of residence differs from the country or territory of citizenship listed on your passport, you must provide proof of legal status in your country or territory of residence.
-  - Employer information
-  - A letter from your employer can confirm that you have a stable job and will return to it. It can also show that your employer supports your visit to Canada. ## Details to include The letter should be printed on your employer’s official letterhead. The letter should include the following: 
-    - date, no earlier than 3 months before you apply
-    - confirmation that you have a job with the employer
-    - your full name and date of birth
-    - date you started the job
-    - brief description of your job
-    - current salary
-    - contact information of your manager
-    - phone number
-    - email address
-    - employer information
-    - company name
-    - address
-    - street
-    - city
-    - state or province
-    - country
-    - signature of employer
+   - Copy of your current immigration status
+     If your country or territory of residence differs from the country or territory of citizenship listed on your passport, you must provide proof of legal status in your country or territory of residence.
+   - Employer information
+     A letter from your employer can confirm that you have a stable job and will return to it. It can also show that your employer supports your visit to Canada. ## Details to include The letter should be printed on your employer’s official letterhead. The letter should include the following: 
+     - date, no earlier than 3 months before you apply
+     - confirmation that you have a job with the employer
+     - your full name and date of birth
+     - date you started the job
+     - brief description of your job
+     - current salary
+     - contact information of your manager
+     - phone number
+     - email address
+     - employer information
+     - company name
+     - address
+     - street
+     - city
+     - state or province
+     - country
+     - signature of employer
                 
-      - Your manager or human resources contact should print their name and sign the letter.
+       - Your manager or human resources contact should print their name and sign the letter.
 Submit this with your visa application.
-  - Letter of invitation
-  - A letter from a business or company in Canada It can confirm that your purpose for visiting Canada is valid. ## Details to include A copy of the letter from the business or company inviting you to Canada 
-    - The letter must be written to you from the business or company.
+   - Letter of invitation
+     A letter from a business or company in Canada It can confirm that your purpose for visiting Canada is valid. ## Details to include A copy of the letter from the business or company inviting you to Canada 
+     - The letter must be written to you from the business or company.
 Consult the [details to include in the letter](/en/immigration-refugees-citizenship/services/visit-canada/business/bring-business-guests/letter-invitation.html).
 2. ### Pay your fees We’ll ask you to pay your fees at the end of your application. You’ll need a valid [credit](#centred-popup1) or [debit](#centred-popup2) card.
 In most cases, [your fees](https://ircc.canada.ca/english/information/fees/fees.asp) will include processing fees and biometrics fees for you and for anyone you included on your application.
@@ -372,10 +372,10 @@ Some applicants [may be exempt](/en/immigration-refugees-citizenship/services/wo
 Family (5 or more people): $500All applicants Biometrics fee Individual: $85 
 Family: up to $170 ([if you’re eligible](/en/immigration-refugees-citizenship/services/biometrics.html))[Check if you need to give biometrics](/en/immigration-refugees-citizenship/services/biometrics/need-biometrics.html).
 3. ### Submit your application ### IRCC Portal: Option 1 of 2 You can use the IRCC Portal to apply for a visitor visa. ### IRCC Portal – New version: Option 2 of 2 You may be able to use the IRCC Portal – New version if you: 
-  - are 18 years of age or older
-  - are applying alone
-  - have never applied for anything with us before
-  - are not using a representative (including family or friends applying for you)
+   - are 18 years of age or older
+   - are applying alone
+   - have never applied for anything with us before
+   - are not using a representative (including family or friends applying for you)
 To apply online, you need a scanner or camera to create electronic copies of your documents, and a
           valid [credit](#centred-popup1) or [debit](#centred-popup2) card.
 [Read
@@ -386,18 +386,18 @@ To apply online, you need a scanner or camera to create electronic copies of you
           fee](/en/immigration-refugees-citizenship/campaigns/biometrics/how-to-give-biometrics.html#fee) **when you submit your application** (unless you’re exempt). Otherwise, you
           may experience delays.
 ### Apply through the IRCC Secure account #### Faster visitor visa processing for spousal applicants If you’re being sponsored for permanent residence (PR) by your spouse or partner, you could benefit from faster processing for a visitor visa. You may be eligible if you 
-  - submitted an [application to be sponsored for permanent residence](/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship/spouse-partner-children/apply.html)
-  - received an acknowledgement of receipt (AOR) that confirms the application is in progress
+   - submitted an [application to be sponsored for permanent residence](/en/immigration-refugees-citizenship/services/immigrate-canada/family-sponsorship/spouse-partner-children/apply.html)
+   - received an acknowledgement of receipt (AOR) that confirms the application is in progress
 Applications that need more information (for example, custody documents for a child) will take longer to process. When your sponsor receives the AOR for your permanent residence application, you can apply for a visitor visa. If you’re eligible, your visitor visa application will **automatically** receive faster processing. You **don’t** need to request it.
 You must still meet **all** of the requirements to be [eligible for a visitor visa](/en/immigration-refugees-citizenship/services/visit-canada/eligibility.html).
 ## Applying on paper for specific situations Applying on paper for specific situations You must apply online. However, you can [apply on paper](/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa/paper-application.html) if either
-  - you **can’t** apply online, including for reasons of a disability, **or**
-  - you’re travelling with an identity or travel document that was issued to a refugee, a stateless person or a non-citizen
+   - you **can’t** apply online, including for reasons of a disability, **or**
+   - you’re travelling with an identity or travel document that was issued to a refugee, a stateless person or a non-citizen
 4. ### Give your biometrics after you apply (if applicable) Wait for your biometrics instruction letter, and then book your biometrics collection appointment as soon as possible to avoid processing delays. [Give your biometrics](/en/immigration-refugees-citizenship/services/biometrics/how-to-give.html)
 **Reasons why you might need to give biometrics again** There are some reasons why you might have to give your biometrics again even if they remain valid: 
-  - Your biometrics will expire soon.
+   - Your biometrics will expire soon.
             
-    - We can’t issue you a visa that’s valid for longer than your biometrics.
-  - You applied for permanent residence and your application was refused.
-  - You gave only partial biometrics with your application (fingerprints or photo).
+     - We can’t issue you a visa that’s valid for longer than your biometrics.
+   - You applied for permanent residence and your application was refused.
+   - You gave only partial biometrics with your application (fingerprints or photo).
 Extending the validity of your biometrics by giving them again **doesn’t** automatically extend the validity of your visa to 10 years. A visitor visa can be issued for **up to** 10 years or until the expiry date of either your passport or biometrics, whichever comes first. An officer may set a different expiry date, depending on your circumstances.

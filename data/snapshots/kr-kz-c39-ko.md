@@ -5,18 +5,18 @@ url: https://overseas.mofa.go.kr/kz-ko/brd/m_8990/view.do?seq=1313973
 organisation: "Embassy of the Republic of Korea in Kazakhstan"
 country: "South Korea"
 language: ko
-fetched: 2026-12-01
+fetched: 2026-11-30
 tags: ["korea", "c-3", "tourist"]
 ---
 
 이 누리집은 대한민국 공식 전자정부 누리집입니다.
 
 - 작성자
-- 주 카자흐스탄 대사관
+  주 카자흐스탄 대사관
 - 작성일
-- 2024-07-19
+  2024-07-19
 - 수정일
-- 2025-07-01
+  2025-07-01
 
 주카자흐스탄대사관은 2022.6.1.부터 재개된 단기일반 비자(C-3-1), 관광비자(C-3-9)에 대해 아래와 같이 안내하오니 참고해주시기 바랍니다.
 

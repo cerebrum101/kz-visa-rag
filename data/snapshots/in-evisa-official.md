@@ -5,7 +5,7 @@ url: https://indianvisaonline.gov.in/evisa/tvoa.html
 organisation: "Government of India (e-Visa)"
 country: "India"
 language: en
-fetched: 2026-12-01
+fetched: 2026-11-30
 tags: ["india", "e-visa"]
 ---
 
@@ -666,7 +666,7 @@ The applicable charges may vary depending on the payment method and applicable e
 - 10\.	What is the support available for the applicants ?
                                                     **Razorpay Payment Support:**
 Email : sng-service\[at\]razorpay\[dot\]com
-Contact number: 99626 56444
+Contact number: 99626 5644
 For queries related to the e-Visa application, visa processing or immigration, applicants should contact the relevant e-Visa/BoI support team.
 - 11\.	What are the things that the cardholder needs to take care of before initiating the transaction?
                                                     To ensure a seamless payment experience, please ensure the following before initiating the card payment: 

@@ -1,0 +1,66 @@
+{
+  "checked_at": "2026-11-30T23:45:28+00:00",
+  "updates": [
+    {
+      "date": "2026-11-30",
+      "source_id": "in-evisa-official",
+      "title": "Government of India (e-Visa)",
+      "organisation": "Government of India (e-Visa)",
+      "country": "India",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "samples": [
+        "Contact number: 99626 5644",
+        "Contact number: 99626 56444"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "source_id": "au-visitor-600",
+      "title": "Australian Government (Home Affairs)",
+      "organisation": "Australian Government (Home Affairs)",
+      "country": "Australia",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
+      "added_lines": 19,
+      "removed_lines": 76,
+      "samples": [
+        "You have entered feedback mode. Right click on translated text to report",
+        "Visa Entitlement Verification Online (VEVO)",
+        "My Tourist Refund Scheme (TRS)",
+        "Entering and leaving Australia",
+        "ImmiAccountVisa Entitlement Verification Online (VEVO)My Tourist Refund Scheme (TRS) ​",
+        "Visitor visa (subclass 600)"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "source_id": "ca-apply",
+      "title": "Government of Canada (IRCC)",
+      "organisation": "Government of Canada (IRCC)",
+      "country": "Canada",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+      "added_lines": 6,
+      "removed_lines": 6,
+      "samples": [
+        "If you’ve travelled to Canada or to other countries, this can show that you’ve been able to get a visa in the past. Proof of this includes copies of previous visas in your passport. ## Details to include Include a clear ",
+        "Documents that show how long you plan to stay and what you’ll do in Canada. ## Details to include Include copies of any of the following:",
+        "This can help us understand if you have enough money to support yourself during your stay in Canada. ## Details to include **Bank name and contact**",
+        "If your country or territory of residence differs from the country or territory of citizenship listed on your passport, you must provide proof of legal status in your country or territory of residence.",
+        "A letter from your employer can confirm that you have a stable job and will return to it. It can also show that your employer supports your visit to Canada. ## Details to include The letter should be printed on your empl",
+        "A letter from a business or company in Canada It can confirm that your purpose for visiting Canada is valid. ## Details to include A copy of the letter from the business or company inviting you to Canada"
+      ]
+    },
+    {
+      "date": "2026-11-30",
+      "source_id": "kr-kz-c39-ko",
+      "title": "Embassy of the Republic of Korea in Kazakhstan",
+      "organisation": "Embassy of the Republic of Korea in Kazakhstan",
+      "country": "South Korea",
+      "url": "https://overseas.mofa.go.kr/kz-ko/brd/m_8990/view.do?seq=1313973",
+      "added_lines": 3,
+      "removed_lines": 3,
+      "samples": []
+    }
+  ]
+}
