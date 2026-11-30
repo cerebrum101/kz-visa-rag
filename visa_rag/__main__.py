@@ -80,6 +80,12 @@ def cmd_corpus(_args) -> int:
 
 
 def main(argv=None) -> int:
+    argv = list(sys.argv[1:] if argv is None else argv)
+    if argv and argv[0] == "eval":
+        # Route straight through so eval's own flags (--k, --min-retrieval,
+        # --json) are never swallowed by the top-level parser.
+        from .eval import main as eval_main
+        return eval_main(argv[1:])
     ap = argparse.ArgumentParser(prog="visa_rag", description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("build").set_defaults(fn=cmd_build)
@@ -90,8 +96,7 @@ def main(argv=None) -> int:
     p_ask.add_argument("--no-cache", action="store_true")
     p_ask.add_argument("--no-llm", action="store_true")
     p_ask.set_defaults(fn=cmd_ask)
-    p_eval = sub.add_parser("eval")
-    p_eval.add_argument("eval_args", nargs="*")
+    p_eval = sub.add_parser("eval", help="run the eval suite (flags: --k, --min-retrieval, --json)")
     p_eval.set_defaults(fn=cmd_eval)
     p_serve = sub.add_parser("serve")
     p_serve.add_argument("--port", type=int, default=8000)

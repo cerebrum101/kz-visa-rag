@@ -72,7 +72,12 @@ def main() -> int:
     today = dt.date.today().isoformat()
     changed, failed, unchanged = 0, 0, 0
     for src in sources:
-        new = fresh_extract(src)
+        try:
+            new = fresh_extract(src)
+        except Exception as exc:  # one bad page must not kill the whole run
+            failed += 1
+            print(f"error         {src['id']}  {type(exc).__name__}: {exc}", flush=True)
+            continue
         if new is None:
             failed += 1
             print(f"fetch_failed  {src['id']}", flush=True)
@@ -88,7 +93,12 @@ def main() -> int:
             unchanged += 1
             print(f"trivial       {src['id']}", flush=True)
             continue
-        fetch_sources.process(src)  # rewrites the snapshot with today's date
+        try:
+            fetch_sources.process(src)  # rewrites the snapshot with today's date
+        except Exception as exc:
+            failed += 1
+            print(f"error         {src['id']}  {type(exc).__name__}: {exc}", flush=True)
+            continue
         entry = {"date": today, "source_id": src["id"], "title": src["title"],
                  "organisation": src["org"], "country": src["country"],
                  "url": src["url"], **stats}
