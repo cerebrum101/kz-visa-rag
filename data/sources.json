@@ -1,49 +1,419 @@
 {
   "comment": "Curated OFFICIAL sources only: embassies/consulates in Kazakhstan, official government visa pages, and official visa application centres (VFS Global, TLScontact, BLS, CVASC) serving applicants in Kazakhstan. Snapshots are re-fetched by scripts/fetch_sources.py.",
   "sources": [
-    {"id": "us-embassy-kz-visas", "org": "U.S. Embassy & Consulate in Kazakhstan", "country": "United States", "lang": "en", "url": "https://kz.usembassy.gov/visas/", "tags": ["us", "visa-overview"]},
-    {"id": "us-travelstate-visitor", "org": "U.S. Department of State", "country": "United States", "lang": "en", "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html", "tags": ["us", "b1-b2"]},
-    {"id": "us-travelstate-fees", "org": "U.S. Department of State", "country": "United States", "lang": "en", "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html", "tags": ["us", "fees"]},
-    {"id": "us-ais-kz", "org": "Official U.S. visa scheduling service (Kazakhstan)", "country": "United States", "lang": "en", "url": "https://ais.usvisa-info.com/en-kz/niv", "tags": ["us", "appointment", "fee-payment"]},
-
-    {"id": "uk-govuk-standard-visitor", "org": "UK Government (GOV.UK)", "country": "United Kingdom", "lang": "en", "url": "https://www.gov.uk/standard-visitor", "tags": ["uk", "tourist-business"]},
-    {"id": "uk-govuk-apply", "org": "UK Government (GOV.UK)", "country": "United Kingdom", "lang": "en", "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa", "tags": ["uk", "how-to-apply", "fees"]},
-    {"id": "uk-govuk-check", "org": "UK Government (GOV.UK)", "country": "United Kingdom", "lang": "en", "url": "https://www.gov.uk/check-uk-visa", "tags": ["uk", "eligibility"]},
-    {"id": "uk-govuk-docs", "org": "UK Government (GOV.UK)", "country": "United Kingdom", "lang": "en", "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk", "tags": ["uk", "documents"]},
-    {"id": "uk-govuk-processing", "org": "UK Government (GOV.UK)", "country": "United Kingdom", "lang": "en", "url": "https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk", "tags": ["uk", "processing-time"]},
-
-    {"id": "de-kaz-visa", "org": "German Missions in Kazakhstan", "country": "Germany (Schengen)", "lang": "en", "url": "https://kaz.diplo.de/kz-en/service/05-VisaEinreise", "tags": ["schengen", "germany"]},
-    {"id": "nl-worldwide-kz", "org": "Government of the Netherlands (NetherlandsWorldwide)", "country": "Netherlands (Schengen)", "lang": "en", "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-kazakhstan", "tags": ["schengen", "netherlands", "vfs"]},
-    {"id": "fr-kz-demander-visa", "org": "Embassy of France in Kazakhstan", "country": "France (Schengen)", "lang": "fr", "url": "https://kz.diplomatie.gouv.fr/fr/demander-un-visa", "tags": ["schengen", "france", "tlscontact"]},
-    {"id": "fr-francevisas-short-stay", "org": "France-visas (official)", "country": "France (Schengen)", "lang": "en", "url": "https://france-visas.gouv.fr/en/web/france-visas/short-stay-visa", "tags": ["schengen", "france"]},
-    {"id": "tlscontact-fr-kz", "org": "TLScontact (France visas, Kazakhstan)", "country": "France (Schengen)", "lang": "en", "url": "https://public.visas-fr.tlscontact.com/en-us", "tags": ["schengen", "france", "vac"]},
-    {"id": "it-ambastana-visti", "org": "Embassy of Italy in Astana", "country": "Italy (Schengen)", "lang": "it", "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/", "tags": ["schengen", "italy"]},
-    {"id": "it-ambastana-dove", "org": "Embassy of Italy in Astana", "country": "Italy (Schengen)", "lang": "it", "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/", "tags": ["schengen", "italy", "where-to-apply"]},
-    {"id": "it-ambastana-costa", "org": "Embassy of Italy in Astana", "country": "Italy (Schengen)", "lang": "it", "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/", "tags": ["schengen", "italy", "fees"]},
-    {"id": "ch-eda-kz-schengen", "org": "Swiss Embassy in Kazakhstan (EDA)", "country": "Switzerland (Schengen)", "lang": "en", "url": "https://www.schweiz-kasachstan.eda.admin.ch/en/where-to-apply-for-a-schengen-visa", "tags": ["schengen", "switzerland"]},
-    {"id": "es-bls-kz", "org": "BLS International (Spain visas, Kazakhstan)", "country": "Spain (Schengen)", "lang": "en", "url": "https://kz.blsspainvisa.com/", "tags": ["schengen", "spain", "vac"]},
-    {"id": "es-bls-kz-faq", "org": "BLS International (Spain visas, Kazakhstan)", "country": "Spain (Schengen)", "lang": "en", "url": "https://kz.blsspainvisa.com/faq.php", "tags": ["schengen", "spain", "faq"]},
-    {"id": "eu-etias", "org": "European Union (travel-europe)", "country": "Schengen area", "lang": "en", "url": "https://travel-europe.europa.eu/etias_en", "tags": ["etias", "schengen"]},
-    {"id": "eu-ees", "org": "European Union (travel-europe)", "country": "Schengen area", "lang": "en", "url": "https://travel-europe.europa.eu/ees_en", "tags": ["ees", "schengen"]},
-    {"id": "vfs-kz-france-centre", "org": "VFS Global (France visas, Kazakhstan)", "country": "France (Schengen)", "lang": "en", "url": "https://visa.vfsglobal.com/kaz/en/fra/attend-centre", "tags": ["schengen", "france", "vac", "addresses"]},
-    {"id": "vfs-kz-italy-astana", "org": "VFS Global (Italy visas, Kazakhstan)", "country": "Italy (Schengen)", "lang": "en", "url": "https://visa.vfsglobal.com/kaz/en/ita/attend-centre/Astana", "tags": ["schengen", "italy", "vac", "addresses"]},
-
-    {"id": "jp-kz-tourist-ru", "org": "Embassy of Japan in Kazakhstan", "country": "Japan", "lang": "ru", "url": "https://www.kz.emb-japan.go.jp/itpr_ru/11_000001_00349.html", "tags": ["japan", "tourist", "documents"]},
-    {"id": "jp-mofa-visa", "org": "Ministry of Foreign Affairs of Japan", "country": "Japan", "lang": "en", "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html", "tags": ["japan", "overview"]},
-
-    {"id": "kr-kz-c39-ko", "org": "Embassy of the Republic of Korea in Kazakhstan", "country": "South Korea", "lang": "ko", "url": "https://overseas.mofa.go.kr/kz-ko/brd/m_8990/view.do?seq=1313973", "tags": ["korea", "c-3", "tourist"]},
-
-    {"id": "cn-emb-kz-notice", "org": "Embassy of China in Kazakhstan", "country": "China", "lang": "zh", "url": "https://kz.china-embassy.gov.cn/lsfw/zhengjian/qianzheng/202604/t20260424_11899222.htm", "tags": ["china", "how-to-apply"]},
-    {"id": "cn-cvasc-astana-opening", "org": "Chinese Visa Application Service Center (Astana)", "country": "China", "lang": "en", "url": "https://www.visaforchina.cn/TSE4_EN/tongzhigonggao/552381866997583914.html", "tags": ["china", "vac", "astana"]},
-    {"id": "cn-cvasc-contact", "org": "Chinese Visa Application Service Center", "country": "China", "lang": "en", "url": "https://www.visaforchina.cn/TSE4_EN/guanyuwomen/bangongshijianjidizhi", "tags": ["china", "vac", "addresses"]},
-
-    {"id": "ca-visit", "org": "Government of Canada (IRCC)", "country": "Canada", "lang": "en", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html", "tags": ["canada", "visitor"]},
-    {"id": "ca-apply", "org": "Government of Canada (IRCC)", "country": "Canada", "lang": "en", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html", "tags": ["canada", "how-to-apply"]},
-    {"id": "ca-biometrics", "org": "Government of Canada (IRCC)", "country": "Canada", "lang": "en", "url": "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/biometrics/facts.html", "tags": ["canada", "biometrics"]},
-
-    {"id": "au-visitor-600", "org": "Australian Government (Home Affairs)", "country": "Australia", "lang": "en", "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600", "tags": ["australia", "visitor-600"]},
-
-    {"id": "kz-mfa-travel-tips", "org": "Ministry of Foreign Affairs of Kazakhstan", "country": "Kazakhstan (outbound)", "lang": "en", "url": "https://www.gov.kz/org/mfa-lisbon/activities/5810?lang=en", "tags": ["kazakhstan", "outbound", "tips"]},
-    {"id": "tr-mfa-visa-info", "org": "Ministry of Foreign Affairs of Turkiye", "country": "Turkiye", "lang": "en", "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa", "tags": ["turkiye", "visa-free"]}
+    {
+      "id": "us-embassy-kz-visas",
+      "org": "U.S. Embassy & Consulate in Kazakhstan",
+      "country": "United States",
+      "lang": "en",
+      "url": "https://kz.usembassy.gov/visas/",
+      "tags": [
+        "us",
+        "visa-overview"
+      ]
+    },
+    {
+      "id": "us-travelstate-visitor",
+      "org": "U.S. Department of State",
+      "country": "United States",
+      "lang": "en",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/tourism-visit/visitor.html",
+      "tags": [
+        "us",
+        "b1-b2"
+      ]
+    },
+    {
+      "id": "us-travelstate-fees",
+      "org": "U.S. Department of State",
+      "country": "United States",
+      "lang": "en",
+      "url": "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/fees/fees-visa-services.html",
+      "tags": [
+        "us",
+        "fees"
+      ]
+    },
+    {
+      "id": "us-ais-kz",
+      "org": "Official U.S. visa scheduling service (Kazakhstan)",
+      "country": "United States",
+      "lang": "en",
+      "url": "https://ais.usvisa-info.com/en-kz/niv",
+      "tags": [
+        "us",
+        "appointment",
+        "fee-payment"
+      ]
+    },
+    {
+      "id": "uk-govuk-standard-visitor",
+      "org": "UK Government (GOV.UK)",
+      "country": "United Kingdom",
+      "lang": "en",
+      "url": "https://www.gov.uk/standard-visitor",
+      "tags": [
+        "uk",
+        "tourist-business"
+      ]
+    },
+    {
+      "id": "uk-govuk-apply",
+      "org": "UK Government (GOV.UK)",
+      "country": "United Kingdom",
+      "lang": "en",
+      "url": "https://www.gov.uk/standard-visitor/apply-standard-visitor-visa",
+      "tags": [
+        "uk",
+        "how-to-apply",
+        "fees"
+      ]
+    },
+    {
+      "id": "uk-govuk-check",
+      "org": "UK Government (GOV.UK)",
+      "country": "United Kingdom",
+      "lang": "en",
+      "url": "https://www.gov.uk/check-uk-visa",
+      "tags": [
+        "uk",
+        "eligibility"
+      ]
+    },
+    {
+      "id": "uk-govuk-docs",
+      "org": "UK Government (GOV.UK)",
+      "country": "United Kingdom",
+      "lang": "en",
+      "url": "https://www.gov.uk/government/publications/visitor-visa-guide-to-supporting-documents/guide-to-supporting-documents-visiting-the-uk",
+      "tags": [
+        "uk",
+        "documents"
+      ]
+    },
+    {
+      "id": "uk-govuk-processing",
+      "org": "UK Government (GOV.UK)",
+      "country": "United Kingdom",
+      "lang": "en",
+      "url": "https://www.gov.uk/guidance/visa-processing-times-applications-outside-the-uk",
+      "tags": [
+        "uk",
+        "processing-time"
+      ]
+    },
+    {
+      "id": "de-kaz-visa",
+      "org": "German Missions in Kazakhstan",
+      "country": "Germany (Schengen)",
+      "lang": "en",
+      "url": "https://kaz.diplo.de/kz-en/service/05-VisaEinreise",
+      "tags": [
+        "schengen",
+        "germany"
+      ]
+    },
+    {
+      "id": "nl-worldwide-kz",
+      "org": "Government of the Netherlands (NetherlandsWorldwide)",
+      "country": "Netherlands (Schengen)",
+      "lang": "en",
+      "url": "https://www.netherlandsworldwide.nl/visa-the-netherlands/schengen-visa/apply-kazakhstan",
+      "tags": [
+        "schengen",
+        "netherlands",
+        "vfs"
+      ]
+    },
+    {
+      "id": "fr-kz-demander-visa",
+      "org": "Embassy of France in Kazakhstan",
+      "country": "France (Schengen)",
+      "lang": "fr",
+      "url": "https://kz.diplomatie.gouv.fr/fr/demander-un-visa",
+      "tags": [
+        "schengen",
+        "france",
+        "tlscontact"
+      ]
+    },
+    {
+      "id": "fr-francevisas-short-stay",
+      "org": "France-visas (official)",
+      "country": "France (Schengen)",
+      "lang": "en",
+      "url": "https://france-visas.gouv.fr/en/web/france-visas/short-stay-visa",
+      "tags": [
+        "schengen",
+        "france"
+      ]
+    },
+    {
+      "id": "tlscontact-fr-kz",
+      "org": "TLScontact (France visas, Kazakhstan)",
+      "country": "France (Schengen)",
+      "lang": "en",
+      "url": "https://public.visas-fr.tlscontact.com/en-us",
+      "tags": [
+        "schengen",
+        "france",
+        "vac"
+      ]
+    },
+    {
+      "id": "it-ambastana-visti",
+      "org": "Embassy of Italy in Astana",
+      "country": "Italy (Schengen)",
+      "lang": "it",
+      "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/",
+      "tags": [
+        "schengen",
+        "italy"
+      ]
+    },
+    {
+      "id": "it-ambastana-dove",
+      "org": "Embassy of Italy in Astana",
+      "country": "Italy (Schengen)",
+      "lang": "it",
+      "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/dove-chiedere-un-visto/",
+      "tags": [
+        "schengen",
+        "italy",
+        "where-to-apply"
+      ]
+    },
+    {
+      "id": "it-ambastana-costa",
+      "org": "Embassy of Italy in Astana",
+      "country": "Italy (Schengen)",
+      "lang": "it",
+      "url": "https://ambastana.esteri.it/it/servizi-consolari-e-visti/servizi-per-il-cittadino-straniero/visti/quanto-costa-un-visto-e-come-pagare/",
+      "tags": [
+        "schengen",
+        "italy",
+        "fees"
+      ]
+    },
+    {
+      "id": "ch-eda-kz-schengen",
+      "org": "Swiss Embassy in Kazakhstan (EDA)",
+      "country": "Switzerland (Schengen)",
+      "lang": "en",
+      "url": "https://www.schweiz-kasachstan.eda.admin.ch/en/where-to-apply-for-a-schengen-visa",
+      "tags": [
+        "schengen",
+        "switzerland"
+      ]
+    },
+    {
+      "id": "es-bls-kz",
+      "org": "BLS International (Spain visas, Kazakhstan)",
+      "country": "Spain (Schengen)",
+      "lang": "en",
+      "url": "https://kz.blsspainvisa.com/",
+      "tags": [
+        "schengen",
+        "spain",
+        "vac"
+      ]
+    },
+    {
+      "id": "es-bls-kz-faq",
+      "org": "BLS International (Spain visas, Kazakhstan)",
+      "country": "Spain (Schengen)",
+      "lang": "en",
+      "url": "https://kz.blsspainvisa.com/faq.php",
+      "tags": [
+        "schengen",
+        "spain",
+        "faq"
+      ]
+    },
+    {
+      "id": "eu-etias",
+      "org": "European Union (travel-europe)",
+      "country": "Schengen area",
+      "lang": "en",
+      "url": "https://travel-europe.europa.eu/etias_en",
+      "tags": [
+        "etias",
+        "schengen"
+      ]
+    },
+    {
+      "id": "eu-ees",
+      "org": "European Union (travel-europe)",
+      "country": "Schengen area",
+      "lang": "en",
+      "url": "https://travel-europe.europa.eu/ees_en",
+      "tags": [
+        "ees",
+        "schengen"
+      ]
+    },
+    {
+      "id": "vfs-kz-france-centre",
+      "org": "VFS Global (France visas, Kazakhstan)",
+      "country": "France (Schengen)",
+      "lang": "en",
+      "url": "https://visa.vfsglobal.com/kaz/en/fra/attend-centre",
+      "tags": [
+        "schengen",
+        "france",
+        "vac",
+        "addresses"
+      ]
+    },
+    {
+      "id": "vfs-kz-italy-astana",
+      "org": "VFS Global (Italy visas, Kazakhstan)",
+      "country": "Italy (Schengen)",
+      "lang": "en",
+      "url": "https://visa.vfsglobal.com/kaz/en/ita/attend-centre/Astana",
+      "tags": [
+        "schengen",
+        "italy",
+        "vac",
+        "addresses"
+      ]
+    },
+    {
+      "id": "jp-kz-tourist-ru",
+      "org": "Embassy of Japan in Kazakhstan",
+      "country": "Japan",
+      "lang": "ru",
+      "url": "https://www.kz.emb-japan.go.jp/itpr_ru/11_000001_00349.html",
+      "tags": [
+        "japan",
+        "tourist",
+        "documents"
+      ]
+    },
+    {
+      "id": "jp-mofa-visa",
+      "org": "Ministry of Foreign Affairs of Japan",
+      "country": "Japan",
+      "lang": "en",
+      "url": "https://www.mofa.go.jp/j_info/visit/visa/index.html",
+      "tags": [
+        "japan",
+        "overview"
+      ]
+    },
+    {
+      "id": "kr-kz-c39-ko",
+      "org": "Embassy of the Republic of Korea in Kazakhstan",
+      "country": "South Korea",
+      "lang": "ko",
+      "url": "https://overseas.mofa.go.kr/kz-ko/brd/m_8990/view.do?seq=1313973",
+      "tags": [
+        "korea",
+        "c-3",
+        "tourist"
+      ]
+    },
+    {
+      "id": "cn-emb-kz-notice",
+      "org": "Embassy of China in Kazakhstan",
+      "country": "China",
+      "lang": "zh",
+      "url": "https://kz.china-embassy.gov.cn/lsfw/zhengjian/qianzheng/202604/t20260424_11899222.htm",
+      "tags": [
+        "china",
+        "how-to-apply"
+      ]
+    },
+    {
+      "id": "cn-cvasc-astana-opening",
+      "org": "Chinese Visa Application Service Center (Astana)",
+      "country": "China",
+      "lang": "en",
+      "url": "https://www.visaforchina.cn/TSE4_EN/tongzhigonggao/552381866997583914.html",
+      "tags": [
+        "china",
+        "vac",
+        "astana"
+      ]
+    },
+    {
+      "id": "cn-cvasc-contact",
+      "org": "Chinese Visa Application Service Center",
+      "country": "China",
+      "lang": "en",
+      "url": "https://www.visaforchina.cn/TSE4_EN/guanyuwomen/bangongshijianjidizhi",
+      "tags": [
+        "china",
+        "vac",
+        "addresses"
+      ]
+    },
+    {
+      "id": "ca-visit",
+      "org": "Government of Canada (IRCC)",
+      "country": "Canada",
+      "lang": "en",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada.html",
+      "tags": [
+        "canada",
+        "visitor"
+      ]
+    },
+    {
+      "id": "ca-apply",
+      "org": "Government of Canada (IRCC)",
+      "country": "Canada",
+      "lang": "en",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+      "tags": [
+        "canada",
+        "how-to-apply"
+      ]
+    },
+    {
+      "id": "ca-biometrics",
+      "org": "Government of Canada (IRCC)",
+      "country": "Canada",
+      "lang": "en",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/campaigns/biometrics/facts.html",
+      "tags": [
+        "canada",
+        "biometrics"
+      ]
+    },
+    {
+      "id": "au-visitor-600",
+      "org": "Australian Government (Home Affairs)",
+      "country": "Australia",
+      "lang": "en",
+      "url": "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/visitor-600/tourist-stream-overseas",
+      "tags": [
+        "australia",
+        "visitor-600"
+      ]
+    },
+    {
+      "id": "kz-mfa-travel-tips",
+      "org": "Ministry of Foreign Affairs of Kazakhstan",
+      "country": "Kazakhstan (outbound)",
+      "lang": "en",
+      "url": "https://www.gov.kz/org/mfa-lisbon/activities/5810?lang=en",
+      "tags": [
+        "kazakhstan",
+        "outbound",
+        "tips"
+      ]
+    },
+    {
+      "id": "tr-mfa-visa-info",
+      "org": "Ministry of Foreign Affairs of Turkiye",
+      "country": "Turkiye",
+      "lang": "en",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "tags": [
+        "turkiye",
+        "visa-free"
+      ]
+    }
   ]
 }
