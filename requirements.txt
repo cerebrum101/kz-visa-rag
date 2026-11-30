@@ -1,0 +1,3 @@
+# The core runtime (index, retrieval, answer composition, CLI, demo server)
+# is Python standard library only.
+# For re-fetching source snapshots and running tests: requirements-dev.txt

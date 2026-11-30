@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>kz-visa-rag — visa answers for citizens of Kazakhstan, cited from official sources</title>
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+         max-width: 780px; margin: 0 auto; padding: 24px 16px 64px; line-height: 1.55; }
+  h1 { font-size: 1.35rem; margin-bottom: 4px; }
+  .sub { opacity: .75; margin-top: 0; font-size: .95rem; }
+  form { display: flex; gap: 8px; margin: 18px 0 10px; }
+  input[type=text] { flex: 1; padding: 10px 12px; font-size: 1rem; border: 1px solid #8888;
+                     border-radius: 8px; background: transparent; color: inherit; }
+  button { padding: 10px 16px; font-size: 1rem; border-radius: 8px; border: 1px solid #8888;
+           background: transparent; color: inherit; cursor: pointer; }
+  button:hover { background: #8882; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+  .chip { font-size: .8rem; border: 1px solid #8886; border-radius: 999px; padding: 3px 10px;
+          cursor: pointer; }
+  .chip:hover { background: #8882; }
+  #answer { white-space: pre-wrap; }
+  .sent { margin: 10px 0; padding: 10px 12px; border-left: 3px solid #4f8cff; background: #8881; border-radius: 0 8px 8px 0; }
+  .sent sup { color: #4f8cff; font-weight: 600; }
+  .src { font-size: .88rem; margin: 8px 0; }
+  .src a { color: #4f8cff; word-break: break-all; }
+  .meta { opacity: .65; font-size: .8rem; }
+  #status { opacity: .6; font-size: .85rem; }
+  footer { margin-top: 36px; font-size: .8rem; opacity: .7; border-top: 1px solid #8884; padding-top: 12px; }
+</style>
+</head>
+<body>
+<h1>kz-visa-rag</h1>
+<p class="sub">Visa questions for citizens of Kazakhstan, answered from snapshots of official
+embassy, government and visa-centre pages. Every claim links to the source it came from.
+Ask in English or Russian.</p>
+<form id="f">
+  <input id="q" type="text" placeholder="How much is a Schengen visa through Italy?" autofocus>
+  <button type="submit">Ask</button>
+</form>
+<div class="chips" id="chips"></div>
+<div id="status">loading index…</div>
+<div id="answer"></div>
+<div id="sources"></div>
+<footer>
+  Not legal advice. Snapshots are dated per source; visa rules change — always verify with the
+  linked official page or the embassy. Demo runs fully client-side over a prebuilt BM25 index
+  (extractive mode). <a href="https://github.com/cerebrum101/kz-visa-rag">Source on GitHub</a>.
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

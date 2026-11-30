@@ -1,0 +1,4 @@
+# Dev/ingest only. The runtime package itself is stdlib-only.
+pytest
+trafilatura
+requests
