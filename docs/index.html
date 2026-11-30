@@ -28,6 +28,10 @@
   .src a { color: #4f8cff; word-break: break-all; }
   .meta { opacity: .65; font-size: .8rem; }
   #status { opacity: .6; font-size: .85rem; }
+  #updates { margin-top: 28px; }
+  #updates h2 { font-size: 1rem; margin-bottom: 6px; }
+  .upd { font-size: .88rem; margin: 8px 0; padding: 8px 10px; border-left: 3px solid #d29922; background: #8881; border-radius: 0 8px 8px 0; }
+  .upd a { color: #4f8cff; word-break: break-all; }
   footer { margin-top: 36px; font-size: .8rem; opacity: .7; border-top: 1px solid #8884; padding-top: 12px; }
 </style>
 </head>
@@ -44,10 +48,13 @@ Ask in English or Russian.</p>
 <div id="status">loading index…</div>
 <div id="answer"></div>
 <div id="sources"></div>
+<div id="updates"><h2>Official-source monitor</h2><p class="meta">loading…</p></div>
 <footer>
   Not legal advice. Snapshots are dated per source; visa rules change — always verify with the
-  linked official page or the embassy. Demo runs fully client-side over a prebuilt BM25 index
-  (extractive mode). <a href="https://github.com/cerebrum101/kz-visa-rag">Source on GitHub</a>.
+  linked official page or the embassy. Demo runs fully client-side over a prebuilt BM25 index.
+  A scheduled job re-checks every official source every 6 hours and logs any change below;
+  common questions also get AI-composed answers (free GitHub Models tier).
+  <a href="https://github.com/cerebrum101/kz-visa-rag">Source on GitHub</a>.
 </footer>
 <script src="app.js"></script>
 </body>

@@ -37,9 +37,11 @@ The core runtime is **Python standard library only**. Re-fetching snapshots need
 
 - **Extractive (default, offline):** the strongest sentences from the top passages are quoted with
   numbered citations. No hallucination surface: every sentence is verbatim from a cited source.
-- **LLM-composed (optional):** set `GEMINI_API_KEY` or `OPENAI_API_KEY` and the same passages are
-  composed into a fluent answer under a strict prompt (cite every claim, answer only from the
-  passages, say when the sources don't cover the question). Citations point to the same source list.
+- **LLM-composed (optional):** set `GITHUB_TOKEN` (free [GitHub Models](https://github.com/marketplace/models)
+  tier - no credit card, any PAT works, higher limits with the GitHub Student Developer Pack),
+  `GEMINI_API_KEY` or `OPENAI_API_KEY`, and the same passages are composed into a fluent answer
+  under a strict prompt (cite every claim, answer only from the passages, say when the sources
+  don't cover the question). Citations point to the same source list.
 
 ## How it works
 
@@ -70,7 +72,10 @@ data/sources.json ──> scripts/fetch_sources.py ──> data/snapshots/*.md  
 | `visa_rag/router.py` | Cost-aware routing: query complexity score routes simple questions to the free extractive path, multi-country/comparison questions to the LLM path (illustrative cost units: 1 vs 20) |
 | `visa_rag/cache.py` | Semantic answer cache: exact-normalized + cosine over hashed char-3-gram vectors, stamped with the index build date so a refreshed corpus invalidates stale answers |
 | `visa_rag/answer.py` | Sentence-level extraction with fee/duration/address intent boosts; citation numbering by retrieval rank |
-| `visa_rag/llm.py` | Optional Gemini / OpenAI-compatible composition, strict grounding prompt |
+| `visa_rag/llm.py` | Optional Gemini / GitHub Models / OpenAI-compatible composition, strict grounding prompt |
+| `scripts/check_updates.py` | Re-fetches every official source, diffs against the snapshots, logs changes to `data/updates.json` |
+| `scripts/precompute_answers.py` | Generates LLM answers for the known question set in CI (free GitHub Models tier) into `docs/answers.json` |
+| `.github/workflows/update.yml` | The 24/7 monitor: every 6 hours re-checks all sources, rebuilds the index and demo, refreshes LLM answers, commits only on change |
 | `visa_rag/eval.py` | 26-question eval: retrieval@k hit rate + extract keyword coverage, CI-gated |
 | `visa_rag/serve.py` | Stdlib HTTP server: static demo + JSON API |
 | `docs/` | Static demo (GitHub Pages): the same pipeline reimplemented in client-side JS over the exported index |
@@ -113,12 +118,32 @@ Only official domains are admitted: `*.gov`, `*.gov.uk`, `*.usembassy.gov`, `*.d
 `*.gov.kz`, `*.mfa.gov.tr`, `*.china-embassy.gov.cn`, and the official application centres
 (`visa.vfsglobal.com`, `visas-fr.tlscontact.com`, `kz.blsspainvisa.com`, `visaforchina.cn`).
 
+## Live monitoring
+
+A scheduled GitHub Actions job (`update.yml`, every 6 hours, $0) re-fetches every official
+source, diffs the text against the stored snapshot, and appends any change to the updates feed
+shown on the demo page (`docs/updates.json`). That is how new fees, requirement changes and
+consulate announcements surface within hours instead of going stale. The same job refreshes the
+precomputed AI answers for the common question set using the free GitHub Models tier
+(`models: read` on the automatic `GITHUB_TOKEN`, no key or card needed). Note: GitHub pauses
+scheduled workflows after 60 days of repo inactivity - any commit re-arms them.
+
+### Running the LLM path yourself
+
+| Option | Cost | How |
+| --- | --- | --- |
+| GitHub Models (default) | free | any PAT, or `GITHUB_TOKEN` in Actions; `GH_MODELS_MODEL` to switch models |
+| Student Developer Pack | free | higher GitHub Models limits + cloud credits if you outgrow the free tier |
+| Gemini / OpenAI-compatible | paid | `GEMINI_API_KEY`, or `OPENAI_API_KEY` (+ `OPENAI_BASE_URL` for proxies) |
+| Small model on a cheap VPS | ~$4/mo | point `OPENAI_BASE_URL` at your own vLLM/Ollama endpoint |
+
 ## Roadmap
 
+- [x] Scheduled re-fetch with diff detection and a "sources changed" feed (every 6h, Actions)
+- [x] Free LLM answers via GitHub Models, precomputed in CI and served by the static demo
 - [ ] GraphRAG-style multi-hop index for comparison questions
 - [ ] Embedding retrieval (multilingual-e5) alongside BM25, hybrid fusion
-- [ ] Scheduled re-fetch with diff detection and a "sources changed since snapshot" report
-- [ ] Australia/UK centre pages that need a JS browser to read (current Australia snapshot is thin)
+- [ ] On-demand LLM answering for arbitrary questions (needs a tiny always-on proxy, e.g. a free Cloudflare Worker holding the token - the static site alone cannot keep a secret)
 
 ## Disclaimer
 

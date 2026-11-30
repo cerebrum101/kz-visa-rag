@@ -164,7 +164,13 @@ const SAMPLES = [
 ];
 
 const $ = id => document.getElementById(id);
+let ANSWERS = null;
+
+function normQ(s) { return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim(); }
+
 function boot() {
+fetch("answers.json").then(r => r.ok ? r.json() : null).then(a => { ANSWERS = a; }).catch(() => {});
+fetch("updates.json").then(r => r.ok ? r.json() : null).then(u => { if (u) renderUpdates(u); }).catch(() => {});
 fetch("index.json").then(r => r.json()).then(db => {
   DB = db;
   $("status").textContent =
@@ -181,6 +187,11 @@ $("f").addEventListener("submit", e => {
   e.preventDefault();
   const q = $("q").value.trim();
   if (!q || !DB) return;
+  if (ANSWERS) {
+    const hit = ANSWERS.answers[q] || ANSWERS.answers[Object.keys(ANSWERS.answers)
+      .find(k => normQ(k) === normQ(q)) || ""];
+    if (hit) { renderLLM(q, hit); return; }
+  }
   const res = compose(q);
   $("answer").innerHTML = "";
   $("sources").innerHTML = "";
@@ -206,5 +217,41 @@ $("f").addEventListener("submit", e => {
   }
 });
 
+
+function renderLLM(q, hit) {
+  $("answer").innerHTML = "";
+  $("sources").innerHTML = "";
+  const d = document.createElement("div");
+  d.className = "sent";
+  d.style.borderLeftColor = "#2da44e";
+  d.textContent = hit.answer;
+  $("answer").appendChild(d);
+  const h = document.createElement("p");
+  h.className = "meta";
+  h.textContent = `AI-composed answer (precomputed with ${hit.model}, grounded in the sources below).`;
+  $("answer").appendChild(h);
+  for (const s of hit.sources) {
+    const el = document.createElement("div");
+    el.className = "src";
+    el.innerHTML = `[${s.n}] ${s.organisation} — <a href="${s.url}" target="_blank" rel="noopener">${s.title}</a> <span class="meta">(snapshot ${s.fetched})</span>`;
+    $("sources").appendChild(el);
+  }
+}
+
+function renderUpdates(u) {
+  const box = $("updates");
+  if (!box || !u.updates || !u.updates.length) {
+    if (box) box.innerHTML = `<p class="meta">All ${""}sources checked ${u.checked_at ? "at " + u.checked_at.slice(0, 16).replace("T", " ") + " UTC" : "recently"}: no changes detected yet. The monitor runs every 6 hours.</p>`;
+    return;
+  }
+  let html = `<p class="meta">Official-source changes spotted by the 6-hour monitor (latest ${u.updates.length}):</p>`;
+  for (const e of u.updates.slice(0, 12)) {
+    html += `<div class="upd"><b>${e.date}</b> — ${e.organisation} (<a href="${e.url}" target="_blank" rel="noopener">${e.title}</a>): +${e.added_lines}/-${e.removed_lines} lines`;
+    if (e.samples && e.samples.length)
+      html += `<br><span class="meta">${e.samples[0].replace(/[<>&]/g, c => ({"<":"&lt;",">":"&gt;","&":"&amp;"}[c])).slice(0, 180)}</span>`;
+    html += `</div>`;
+  }
+  box.innerHTML = html;
+}
 }
 if (typeof document !== "undefined") boot();

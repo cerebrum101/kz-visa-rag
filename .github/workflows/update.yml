@@ -1,0 +1,48 @@
+name: Source monitor
+on:
+  schedule:
+    - cron: "23 */6 * * *"   # every 6 hours
+  workflow_dispatch:
+
+permissions:
+  contents: write   # commit refreshed snapshots + rebuilt site
+  models: read      # free GitHub Models access via GITHUB_TOKEN
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements-dev.txt
+
+      # 1. Re-fetch all official sources, diff against snapshots, log changes.
+      - name: Check official sources for changes
+        run: python scripts/check_updates.py
+
+      # 2. Rebuild the retrieval index + the static demo data.
+      - name: Rebuild index and demo
+        run: |
+          python -m visa_rag build
+          python scripts/build_demo.py
+
+      # 3. Refresh precomputed LLM answers (free GitHub Models tier).
+      - name: Precompute LLM answers
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/precompute_answers.py
+
+      # 4. Commit only if something actually changed.
+      - name: Commit refreshed data
+        run: |
+          if [ -n "$(git status --porcelain data docs)" ]; then
+            git config user.name "kz-visa-rag bot"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add data docs
+            git commit -m "monitor: refresh snapshots, index and answers ($(date -u +%Y-%m-%d))"
+            git push
+          else
+            echo "no changes"
+          fi
