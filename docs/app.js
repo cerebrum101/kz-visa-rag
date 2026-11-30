@@ -173,8 +173,19 @@ function normQ(s) { return s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim
 
 function boot() {
 fetch("answers.json").then(r => r.ok ? r.json() : null).then(a => { ANSWERS = a; }).catch(() => {});
-fetch("config.json").then(r => r.ok ? r.json() : {}).then(c => { CFG = c; }).catch(() => {});
+fetch("config.json").then(r => r.ok ? r.json() : {}).then(c => { CFG = c; renderTurnstile(); }).catch(() => {});
 fetch("updates.json").then(r => r.ok ? r.json() : null).then(u => { if (u) renderUpdates(u); }).catch(() => {});
+let TSTOKEN = null, TSWIDGET = null;
+function renderTurnstile() {
+  if (!CFG.ask_url || TSWIDGET !== null || !window.turnstile) return;
+  TSWIDGET = turnstile.render("#cf-turnstile", {
+    sitekey: "0x4AAAAAAGaVzwMcr5vqNAJL",
+    callback: t => { TSTOKEN = t; },
+    "expired-callback": () => { TSTOKEN = null; },
+    "error-callback": () => { TSTOKEN = null; },
+  });
+}
+if (window.turnstile) {} else { const t = setInterval(() => { if (window.turnstile) { clearInterval(t); renderTurnstile(); } }, 400); }
 fetch("index.json").then(r => r.json()).then(db => {
   DB = db;
   $("status").textContent =
@@ -242,18 +253,20 @@ async function askProxy(q) {
     const r = await fetch(CFG.ask_url, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ question: q, passage_ids: hits.map(h => h.idx) }),
+      body: JSON.stringify({ question: q, passage_ids: hits.map(h => h.idx), turnstile_token: TSTOKEN }),
       signal: ctrl.signal,
     });
+    if (r.status === 403) { $("status").textContent = "captcha required/expired - complete the check below and ask again. Showing quoted sources instead."; return false; }
+    if (r.status === 429) { $("status").textContent = "the free AI tier is at capacity right now - showing quoted sources instead."; return false; }
     if (!r.ok) return false;
     const data = await r.json();
     if (!data.answer) return false;
     $("status").textContent = "";
-    renderLLM(q, { answer: data.answer, model: data.model, sources: data.sources.map(s => ({
+    renderLLM(q, { answer: data.answer, model: data.model, live: true, sources: data.sources.map(s => ({
       n: s.n, organisation: s.organisation, org: s.organisation, title: s.title, url: s.url, fetched: s.fetched })) });
     return true;
   } catch { return false; }
-  finally { clearTimeout(timer); }
+  finally { clearTimeout(timer); TSTOKEN = null; if (TSWIDGET !== null && window.turnstile) turnstile.reset(TSWIDGET); }
 }
 
 function renderLLM(q, hit) {
@@ -266,7 +279,9 @@ function renderLLM(q, hit) {
   $("answer").appendChild(d);
   const h = document.createElement("p");
   h.className = "meta";
-  h.textContent = `AI-composed answer (precomputed with ${hit.model}, grounded in the sources below).`;
+  h.textContent = hit.live
+    ? `AI-composed answer (live, ${hit.model} via free GitHub Models tier, grounded in the sources below).`
+    : `AI-composed answer (precomputed with ${hit.model}, grounded in the sources below).`;
   $("answer").appendChild(h);
   for (const s of hit.sources) {
     const el = document.createElement("div");

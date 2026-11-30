@@ -1,6 +1,6 @@
 name = "kz-visa-rag-ask"
 main = "worker.js"
-compatibility_date = "2026-12-01"
+compatibility_date = "2025-09-01"
 workers_dev = true
 
 [vars]
@@ -8,3 +8,7 @@ GH_MODEL = "openai/gpt-4o-mini"
 INDEX_URL = "https://cerebrum101.github.io/kz-visa-rag/index.json"
 ALLOW_ORIGIN = "https://cerebrum101.github.io"
 # Secret: wrangler secret put GITHUB_TOKEN   (any GitHub PAT; free Models tier)
+
+[[kv_namespaces]]
+binding = "RATE_KV"
+id = "00680b16ea0b4d18929f17e9802996b1"

@@ -34,8 +34,34 @@ async function getPassages(env) {
   const r = await fetch(url);
   if (!r.ok) throw new Error("index fetch failed: " + r.status);
   const data = await r.json();
-  indexCache = { at: Date.now(), passages: data.passages };
-  return data.passages;
+  const byId = Object.fromEntries(data.passages.map(p => [p.id, p]));
+  indexCache = { at: Date.now(), passages: byId };
+  return byId;
+}
+
+// Application-wide daily cap (KV-backed, fail-closed): no key, no answer.
+const DAILY_CAP = 300;
+async function overDailyCap(env) {
+  const key = "day:" + new Date().toISOString().slice(0, 10);
+  try {
+    const n = parseInt(await env.RATE_KV.get(key)) || 0;
+    if (n >= DAILY_CAP) return true;
+    await env.RATE_KV.put(key, String(n + 1), { expirationTtl: 90000 });
+    return false;
+  } catch { return true; } // KV unreachable -> fail closed
+}
+
+async function turnstileOk(env, token, ip) {
+  if (!env.TURNSTILE_SECRET) return false; // fail closed until configured
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ secret: env.TURNSTILE_SECRET, response: String(token || ""), remoteip: ip }),
+    });
+    const d = await r.json();
+    return d.success === true;
+  } catch { return false; }
 }
 
 const buckets = new Map(); // best-effort per-IP rate limit (per isolate)
@@ -60,8 +86,11 @@ export default {
     if (request.method === "OPTIONS") return new Response(null, { headers: cors(env) });
     if (request.method !== "POST" || !request.url.endsWith("/ask"))
       return new Response("kz-visa-rag proxy: POST /ask {question, passage_ids}", { status: 200, headers: cors(env) });
-    if (rateLimited(request.headers.get("CF-Connecting-IP") || "?"))
+    const ip = request.headers.get("CF-Connecting-IP") || "?";
+    if (rateLimited(ip))
       return Response.json({ error: "rate limit" }, { status: 429, headers: cors(env) });
+    if (await overDailyCap(env))
+      return Response.json({ error: "daily capacity reached, try tomorrow" }, { status: 429, headers: cors(env) });
 
     let body;
     try { body = await request.json(); } catch { return Response.json({ error: "bad json" }, { status: 400, headers: cors(env) }); }
@@ -69,6 +98,8 @@ export default {
     const ids = Array.isArray(body.passage_ids) ? body.passage_ids.slice(0, 6) : [];
     if (!question || !ids.length)
       return Response.json({ error: "question and passage_ids required" }, { status: 400, headers: cors(env) });
+    if (!(await turnstileOk(env, body.turnstile_token, ip)))
+      return Response.json({ error: "captcha failed" }, { status: 403, headers: cors(env) });
 
     const passages = await getPassages(env);
     const picked = [];
