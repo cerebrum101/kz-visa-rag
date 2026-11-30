@@ -414,6 +414,120 @@
         "turkiye",
         "visa-free"
       ]
+    },
+    {
+      "id": "kz-govkz-visafree",
+      "org": "MFA of Kazakhstan (visa regime for KZ citizens)",
+      "country": "Kazakhstan",
+      "lang": "en",
+      "url": "https://www.gov.kz/org/mfa/activities/34741?lang=en",
+      "tags": [
+        "kazakhstan",
+        "visa-free"
+      ]
+    },
+    {
+      "id": "in-indembastana-evisa",
+      "org": "Embassy of India in Astana",
+      "country": "India",
+      "lang": "en",
+      "url": "https://www.indembastana.gov.in/page/e-visa/",
+      "tags": [
+        "india",
+        "e-visa"
+      ]
+    },
+    {
+      "id": "in-evisa-official",
+      "org": "Government of India (e-Visa)",
+      "country": "India",
+      "lang": "en",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "tags": [
+        "india",
+        "e-visa"
+      ]
+    },
+    {
+      "id": "th-embassy-astana",
+      "org": "Royal Thai Embassy in Astana",
+      "country": "Thailand",
+      "lang": "en",
+      "url": "https://astana.thaiembassy.org/en/publicservice/32089-general-information",
+      "tags": [
+        "thailand",
+        "visa"
+      ]
+    },
+    {
+      "id": "eg-evisa-faq",
+      "org": "Arab Republic of Egypt (e-Visa)",
+      "country": "Egypt",
+      "lang": "en",
+      "url": "https://www.visa2egypt.gov.eg/eVisa/FAQ",
+      "tags": [
+        "egypt",
+        "e-visa"
+      ]
+    },
+    {
+      "id": "pl-govpl-visa",
+      "org": "Republic of Poland (consular info, Astana)",
+      "country": "Poland",
+      "lang": "pl",
+      "url": "https://www.gov.pl/web/kazachstan/wizy-informacje-ogolne",
+      "tags": [
+        "poland",
+        "schengen",
+        "visa"
+      ]
+    },
+    {
+      "id": "pl-govpl-visa-c",
+      "org": "Republic of Poland (visa type C)",
+      "country": "Poland",
+      "lang": "en",
+      "url": "https://www.gov.pl/web/kazahstan/visa-type-c",
+      "tags": [
+        "poland",
+        "schengen",
+        "visa"
+      ]
+    },
+    {
+      "id": "cz-mzv-astana",
+      "org": "Embassy of the Czech Republic in Astana",
+      "country": "Czech Republic",
+      "lang": "cs",
+      "url": "https://mzv.gov.cz/astana/cz/viza_a_konzularni_informace/vizove_informace/index.html",
+      "tags": [
+        "czech",
+        "schengen",
+        "visa"
+      ]
+    },
+    {
+      "id": "id-evisa",
+      "org": "Directorate General of Immigration of Indonesia (e-Visa)",
+      "country": "Indonesia",
+      "lang": "en",
+      "url": "https://evisa.imigrasi.go.id/",
+      "tags": [
+        "indonesia",
+        "e-visa"
+      ]
+    },
+    {
+      "id": "hu-astana-visa",
+      "org": "Embassy of Hungary in Astana",
+      "country": "Hungary",
+      "lang": "en",
+      "url": "https://asztana.mfa.gov.hu/eng",
+      "tags": [
+        "hungary",
+        "schengen",
+        "visa"
+      ]
     }
   ]
 }

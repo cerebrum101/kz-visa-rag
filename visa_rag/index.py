@@ -59,7 +59,7 @@ def search(index: dict, query: str, k: int = 6) -> list[dict]:
     expanded = expand_tokens(orig)
     # original tokens and same-script variants weigh 1.0, language bridges less
     boosted = []
-    for i, score in bm.search(list(expanded), k=max(k * 3, 20), weights=expanded):
+    for i, score in bm.search(list(expanded), k=max(k * 6, 30), weights=expanded):
         p = index["passages"][i]
         if mentioned:
             hay = (p["text"] + " " + p["country"]).lower()
@@ -68,9 +68,9 @@ def search(index: dict, query: str, k: int = 6) -> list[dict]:
                 for c in mentioned for m in COUNTRY_MARKERS.get(c, ())
             )
             if match:
-                score *= 1.8
+                score *= 2.2
             elif len(mentioned) == 1:
-                score *= 0.7  # one destination named; off-country passage
+                score *= 0.55  # one destination named; off-country passage
         boosted.append((i, score))
     boosted.sort(key=lambda kv: kv[1], reverse=True)
     out = []

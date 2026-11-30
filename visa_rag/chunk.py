@@ -46,6 +46,21 @@ def chunk_document(meta: dict, body: str, target: int = 900, min_len: int = 120)
         b = block.strip()
         if not b:
             continue
+        if b.startswith("|"):
+            # Markdown table: index each data row as its own passage so a
+            # per-country row (e.g. the KZ MFA visa-regime table) is
+            # retrievable on its own instead of being diluted in a chunk.
+            for row in b.splitlines():
+                cells = [c.strip() for c in row.strip().strip("|").split("|")]
+                if not cells or all(set(c) <= set("-: ") for c in cells):
+                    continue  # separator row
+                if any(c.lower() in {"№", "no.", "country", "страна"} for c in cells):
+                    heading = " | ".join(c for c in cells if c)
+                    continue  # header row becomes context for the data rows
+                ctx = (f"[{meta.get('country', '')} · {meta.get('organisation', '')}]"
+                       + (f" ({heading})" if heading else ""))
+                passages.append((ctx + "\n" + row.strip()).strip())
+            continue
         if b.startswith("#"):
             flush()
             heading = b.lstrip("#").strip()

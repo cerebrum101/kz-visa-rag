@@ -1,28 +1,329 @@
 [
-  {"q": "How much does a US B1/B2 visitor visa cost?", "expect_sources": ["us-travelstate-fees"], "expect_any": ["185"]},
-  {"q": "What can I do in the US on a B-1/B-2 visitor visa?", "expect_sources": ["us-travelstate-visitor"], "expect_any": ["business", "tourism"]},
-  {"q": "Where are US visa interviews held in Kazakhstan?", "expect_sources": ["us-embassy-kz-visas", "us-ais-kz"], "expect_any": ["astana", "almaty"]},
-  {"q": "What happens if my DS-160 number does not match my appointment?", "expect_sources": ["us-ais-kz"], "expect_any": ["ds-160"]},
-  {"q": "How much is the UK Standard Visitor visa for 6 months?", "expect_sources": ["uk-govuk-apply"], "expect_any": ["135"]},
-  {"q": "What is the earliest I can apply for a UK visa before travelling?", "expect_sources": ["uk-govuk-apply"], "expect_any": ["3 months"]},
-  {"q": "How long does UK visa processing take for applications outside the UK?", "expect_sources": ["uk-govuk-processing"], "expect_any": ["week"]},
-  {"q": "What documents should I bring for a UK visitor visa?", "expect_sources": ["uk-govuk-docs"], "expect_any": ["passport"]},
-  {"q": "How long can I stay in the Schengen area on a Schengen visa?", "expect_sources": ["nl-worldwide-kz", "fr-francevisas-short-stay", "de-kaz-visa"], "expect_any": ["90 days", "90"]},
-  {"q": "Where do I apply for a Netherlands Schengen visa in Kazakhstan?", "expect_sources": ["nl-worldwide-kz"], "expect_any": ["vfs"]},
-  {"q": "Comment demander un visa pour la France depuis le Kazakhstan ?", "expect_sources": ["fr-kz-demander-visa", "fr-francevisas-short-stay", "tlscontact-fr-kz"], "expect_any": ["france-visas"]},
-  {"q": "How much does an Italian Schengen visa type C cost?", "expect_sources": ["it-ambastana-costa"], "expect_any": ["90 euro", "90"]},
-  {"q": "Where is the Italy visa application centre in Astana?", "expect_sources": ["vfs-kz-italy-astana", "it-ambastana-dove"], "expect_any": ["astana"]},
-  {"q": "How do I apply for a Spain visa from Kazakhstan?", "expect_sources": ["es-bls-kz", "es-bls-kz-faq"], "expect_any": ["bls", "appointment", "application"]},
-  {"q": "What is the Entry/Exit System (EES) at the Schengen border?", "expect_sources": ["eu-ees"], "expect_any": ["entry", "exit"]},
-  {"q": "Who needs ETIAS to travel to Europe?", "expect_sources": ["eu-etias"], "expect_any": ["visa-exempt"]},
-  {"q": "What is the address of the Chinese Visa Application Service Centre in Astana?", "expect_sources": ["cn-cvasc-astana-opening", "cn-cvasc-contact"], "expect_any": ["dostyk"]},
-  {"q": "Do I need to give biometrics for a Canada visitor visa?", "expect_sources": ["ca-biometrics", "ca-apply"], "expect_any": ["fingerprints", "photo"]},
-  {"q": "How do I apply for a Canada visitor visa?", "expect_sources": ["ca-apply"], "expect_any": ["apply", "online"]},
-  {"q": "Which Australian visa do tourists apply for?", "expect_sources": ["au-visitor-600"], "expect_any": ["600", "visitor", "tourist"]},
-  {"q": "Do citizens of Kazakhstan need a visa for Turkey?", "expect_sources": ["tr-mfa-visa-info"], "expect_any": ["exempted", "90 days"]},
-  {"q": "Compare UK and Schengen visa fees: which is cheaper and what do they cost?", "expect_sources": ["uk-govuk-apply"], "expect_any": ["135"]},
-  {"q": "Какие документы нужны для туристической визы в Японию из Казахстана?", "expect_sources": ["jp-kz-tourist-ru"], "expect_any": ["анкета", "паспорт"]},
-  {"q": "Сколько стоит виза США для гражданина Казахстана?", "expect_sources": ["us-travelstate-fees"], "expect_any": ["185"]},
-  {"q": "Как податься на шенгенскую визу во Францию из Казахстана?", "expect_sources": ["fr-kz-demander-visa", "tlscontact-fr-kz", "fr-francevisas-short-stay"], "expect_any": ["france-visas", "tlscontact", "франс"]},
-  {"q": "Туристическая виза в Корею C-3-9: что требуется?", "expect_sources": ["kr-kz-c39-ko"], "expect_any": ["c-3-9", "사증", "비자"]}
+ {
+  "q": "How much does a US B1/B2 visitor visa cost?",
+  "expect_sources": [
+   "us-travelstate-fees"
+  ],
+  "expect_any": [
+   "185"
+  ]
+ },
+ {
+  "q": "What can I do in the US on a B-1/B-2 visitor visa?",
+  "expect_sources": [
+   "us-travelstate-visitor"
+  ],
+  "expect_any": [
+   "business",
+   "tourism"
+  ]
+ },
+ {
+  "q": "Where are US visa interviews held in Kazakhstan?",
+  "expect_sources": [
+   "us-embassy-kz-visas",
+   "us-ais-kz"
+  ],
+  "expect_any": [
+   "astana",
+   "almaty"
+  ]
+ },
+ {
+  "q": "What happens if my DS-160 number does not match my appointment?",
+  "expect_sources": [
+   "us-ais-kz"
+  ],
+  "expect_any": [
+   "ds-160"
+  ]
+ },
+ {
+  "q": "How much is the UK Standard Visitor visa for 6 months?",
+  "expect_sources": [
+   "uk-govuk-apply"
+  ],
+  "expect_any": [
+   "135"
+  ]
+ },
+ {
+  "q": "What is the earliest I can apply for a UK visa before travelling?",
+  "expect_sources": [
+   "uk-govuk-apply"
+  ],
+  "expect_any": [
+   "3 months"
+  ]
+ },
+ {
+  "q": "How long does UK visa processing take for applications outside the UK?",
+  "expect_sources": [
+   "uk-govuk-processing"
+  ],
+  "expect_any": [
+   "week"
+  ]
+ },
+ {
+  "q": "What documents should I bring for a UK visitor visa?",
+  "expect_sources": [
+   "uk-govuk-docs"
+  ],
+  "expect_any": [
+   "passport"
+  ]
+ },
+ {
+  "q": "How long can I stay in the Schengen area on a Schengen visa?",
+  "expect_sources": [
+   "nl-worldwide-kz",
+   "fr-francevisas-short-stay",
+   "de-kaz-visa"
+  ],
+  "expect_any": [
+   "90 days",
+   "90"
+  ]
+ },
+ {
+  "q": "Where do I apply for a Netherlands Schengen visa in Kazakhstan?",
+  "expect_sources": [
+   "nl-worldwide-kz"
+  ],
+  "expect_any": [
+   "vfs"
+  ]
+ },
+ {
+  "q": "Comment demander un visa pour la France depuis le Kazakhstan ?",
+  "expect_sources": [
+   "fr-kz-demander-visa",
+   "fr-francevisas-short-stay",
+   "tlscontact-fr-kz"
+  ],
+  "expect_any": [
+   "france-visas"
+  ]
+ },
+ {
+  "q": "How much does an Italian Schengen visa type C cost?",
+  "expect_sources": [
+   "it-ambastana-costa"
+  ],
+  "expect_any": [
+   "90 euro",
+   "90"
+  ]
+ },
+ {
+  "q": "Where is the Italy visa application centre in Astana?",
+  "expect_sources": [
+   "vfs-kz-italy-astana",
+   "it-ambastana-dove"
+  ],
+  "expect_any": [
+   "astana"
+  ]
+ },
+ {
+  "q": "How do I apply for a Spain visa from Kazakhstan?",
+  "expect_sources": [
+   "es-bls-kz",
+   "es-bls-kz-faq"
+  ],
+  "expect_any": [
+   "bls",
+   "appointment",
+   "application"
+  ]
+ },
+ {
+  "q": "What is the Entry/Exit System (EES) at the Schengen border?",
+  "expect_sources": [
+   "eu-ees"
+  ],
+  "expect_any": [
+   "entry",
+   "exit"
+  ]
+ },
+ {
+  "q": "Who needs ETIAS to travel to Europe?",
+  "expect_sources": [
+   "eu-etias"
+  ],
+  "expect_any": [
+   "visa-exempt"
+  ]
+ },
+ {
+  "q": "What is the address of the Chinese Visa Application Service Centre in Astana?",
+  "expect_sources": [
+   "cn-cvasc-astana-opening",
+   "cn-cvasc-contact"
+  ],
+  "expect_any": [
+   "dostyk"
+  ]
+ },
+ {
+  "q": "Do I need to give biometrics for a Canada visitor visa?",
+  "expect_sources": [
+   "ca-biometrics",
+   "ca-apply"
+  ],
+  "expect_any": [
+   "fingerprints",
+   "photo"
+  ]
+ },
+ {
+  "q": "How do I apply for a Canada visitor visa?",
+  "expect_sources": [
+   "ca-apply"
+  ],
+  "expect_any": [
+   "apply",
+   "online"
+  ]
+ },
+ {
+  "q": "Which Australian visa do tourists apply for?",
+  "expect_sources": [
+   "au-visitor-600"
+  ],
+  "expect_any": [
+   "600",
+   "visitor",
+   "tourist"
+  ]
+ },
+ {
+  "q": "Do citizens of Kazakhstan need a visa for Turkey?",
+  "expect_sources": [
+   "tr-mfa-visa-info"
+  ],
+  "expect_any": [
+   "exempted",
+   "90 days"
+  ]
+ },
+ {
+  "q": "Compare UK and Schengen visa fees: which is cheaper and what do they cost?",
+  "expect_sources": [
+   "uk-govuk-apply"
+  ],
+  "expect_any": [
+   "135"
+  ]
+ },
+ {
+  "q": "Какие документы нужны для туристической визы в Японию из Казахстана?",
+  "expect_sources": [
+   "jp-kz-tourist-ru"
+  ],
+  "expect_any": [
+   "анкета",
+   "паспорт"
+  ]
+ },
+ {
+  "q": "Сколько стоит виза США для гражданина Казахстана?",
+  "expect_sources": [
+   "us-travelstate-fees"
+  ],
+  "expect_any": [
+   "185"
+  ]
+ },
+ {
+  "q": "Как податься на шенгенскую визу во Францию из Казахстана?",
+  "expect_sources": [
+   "fr-kz-demander-visa",
+   "tlscontact-fr-kz",
+   "fr-francevisas-short-stay"
+  ],
+  "expect_any": [
+   "france-visas",
+   "tlscontact",
+   "франс"
+  ]
+ },
+ {
+  "q": "Туристическая виза в Корею C-3-9: что требуется?",
+  "expect_sources": [
+   "kr-kz-c39-ko"
+  ],
+  "expect_any": [
+   "c-3-9",
+   "사증",
+   "비자"
+  ]
+ },
+ {
+  "q": "Does a Kazakhstan citizen need a visa for Georgia?",
+  "expect_sources": [
+   "kz-govkz-visafree"
+  ],
+  "expect_any": [
+   "visa-free",
+   "90 days"
+  ]
+ },
+ {
+  "q": "How long can I stay in the UAE without a visa?",
+  "expect_sources": [
+   "kz-govkz-visafree"
+  ],
+  "expect_any": [
+   "90 days",
+   "30 days"
+  ]
+ },
+ {
+  "q": "How do I get an e-Visa for India from Kazakhstan?",
+  "expect_sources": [
+   "in-indembastana-evisa",
+   "in-evisa-official"
+  ],
+  "expect_any": [
+   "e-visa",
+   "evisa",
+   "online"
+  ]
+ },
+ {
+  "q": "Where do I apply for a Poland Schengen visa in Kazakhstan?",
+  "expect_sources": [
+   "pl-govpl-visa",
+   "pl-govpl-visa-c"
+  ],
+  "expect_any": [
+   "visa",
+   "consul"
+  ]
+ },
+ {
+  "q": "Do I need a visa for Thailand?",
+  "expect_sources": [
+   "th-embassy-astana",
+   "kz-govkz-visafree"
+  ],
+  "expect_any": [
+   "visa",
+   "exempt",
+   "free"
+  ]
+ },
+ {
+  "q": "Нужна ли виза в Сербию для граждан Казахстана?",
+  "expect_sources": [
+   "kz-govkz-visafree"
+  ],
+  "expect_any": [
+   "visa-free",
+   "30 days"
+  ]
+ }
 ]

@@ -76,20 +76,20 @@ data/sources.json ──> scripts/fetch_sources.py ──> data/snapshots/*.md  
 | `scripts/check_updates.py` | Re-fetches every official source, diffs against the snapshots, logs changes to `data/updates.json` |
 | `scripts/precompute_answers.py` | Generates LLM answers for the known question set in CI (free GitHub Models tier) into `docs/answers.json` |
 | `.github/workflows/update.yml` | The 24/7 monitor: every 6 hours re-checks all sources, rebuilds the index and demo, refreshes LLM answers, commits only on change |
-| `visa_rag/eval.py` | 26-question eval: retrieval@k hit rate + extract keyword coverage, CI-gated |
+| `visa_rag/eval.py` | 32-question eval: retrieval@k hit rate + extract keyword coverage, CI-gated |
 | `visa_rag/serve.py` | Stdlib HTTP server: static demo + JSON API |
 | `docs/` | Static demo (GitHub Pages): the same pipeline reimplemented in client-side JS over the exported index |
 
 ## Evaluation
 
-Run on 2026-12-01 against 324 passages from 36 official snapshots
-(26 hand-written questions in English, Russian and French, each with expected sources and keywords):
+Run on 2026-12-01 against 701 passages from 46 official snapshots
+(32 hand-written questions in English, Russian and French, each with expected sources and keywords):
 
-- **retrieval@5: 100%** — an expected source is in the top 5 passages for every question
-- **extract keyword coverage: 58%** — share of questions where the extracted sentences contain an
-  expected keyword (a strict lower bound on answer quality: correct content may rank below the
-  keyword-matching sentence in extractive mode)
-- unit tests: `python -m pytest tests -q` (7 tests: tokenizer, chunking, BM25 ranking, cache,
+- **retrieval@5: 100%** (32/32: an expected source is in the top 5 for every question)
+- **extract keyword coverage: 56%** (extractive mode quotes sentences verbatim and may rank a
+  correct-but-keyword-free sentence first; the LLM mode turns retrieved passages into complete
+  answers - see Answer modes)
+- unit tests: `python -m pytest tests -q` (10 tests: tokenizer, chunking, BM25 ranking, cache,
   router, end-to-end compose with citations)
 - CI: GitHub Actions runs tests + build + eval with a retrieval floor of 85%
 
@@ -105,11 +105,14 @@ Known limitations (honest ones):
 
 ## Corpus
 
-36 official sources (2026-12-01): US (travel.state.gov, kz.usembassy.gov, official scheduling),
+46 official sources (2026-12-01): US (travel.state.gov, kz.usembassy.gov, official scheduling),
 UK (GOV.UK ×5), Schengen (Germany, France + TLScontact + France-visas, Italy ×3, Netherlands,
 Switzerland, Spain/BLS ×2, EU EES/ETIAS, VFS centre pages), Japan (embassy in KZ + MOFA),
 South Korea (embassy notice), China (embassy + CVASC Astana ×2), Canada (IRCC ×3), Australia
-(Home Affairs), Turkiye (MFA), Kazakhstan MFA travel advice. Full list with per-source dates:
+(Home Affairs), Turkiye (MFA), Kazakhstan MFA travel advice + the MFA's full visa-regime
+table for KZ citizens (~170 countries), India (embassy in Astana + e-Visa portal), Thailand
+(embassy in Astana), Egypt (e-Visa FAQ), Poland (consular pages ×2), Czech Republic (embassy in
+Astana), Hungary (embassy in Astana), Indonesia (e-Visa). Full list with per-source dates:
 `python -m visa_rag corpus` or `data/sources.json`.
 
 Only official domains are admitted: `*.gov`, `*.gov.uk`, `*.usembassy.gov`, `*.diplo.de`,

@@ -69,14 +69,14 @@ function search(query, k = 6) {
   }
   const mentioned = countriesMentioned(query);
   let ranked = [...scores.entries()].filter(([, s]) => s > 0)
-    .sort((a, b2) => b2[1] - a[1]).slice(0, Math.max(k * 3, 20));
+    .sort((a, b2) => b2[1] - a[1]).slice(0, Math.max(k * 6, 30));
   ranked = ranked.map(([i, s]) => {
     const p = DB.passages[i];
     if (mentioned.size) {
       const hay = (p.text + " " + p.country).toLowerCase();
       const match = [...mentioned].some(c =>
         (DB.country_markers[c] || []).some(m => new RegExp("\\b" + m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(hay)));
-      s *= match ? 1.8 : (mentioned.size === 1 ? 0.7 : 1);
+      s *= match ? 2.2 : (mentioned.size === 1 ? 0.55 : 1);
     }
     return [i, s];
   });
@@ -161,6 +161,8 @@ const SAMPLES = [
   "Do citizens of Kazakhstan need a visa for Turkey?",
   "What is the EES at the Schengen border?",
   "Address of the Chinese visa centre in Astana",
+  "Do I need a visa for Georgia?",
+  "How do I get an e-Visa for India?",
 ];
 
 const $ = id => document.getElementById(id);

@@ -29,6 +29,27 @@ COUNTRY_MARKERS = {
     "australia": ["australia", "australian", "австрал"],
     "turkiye": ["turkey", "turkiye", "turkish", "турц"],
     "uae": ["uae", "emirates", "dubai", "оаэ", "эмират", "дуба"],
+    "india": ["india", "indian", "инди"],
+    "thailand": ["thailand", "thai", "таиланд", "тайланд", "тагип"],
+    "vietnam": ["vietnam", "vietnamese", "вьетнам"],
+    "egypt": ["egypt", "egyptian", "египет", "египт"],
+    "saudi": ["saudi", "саудов", "сауди"],
+    "sri lanka": ["sri lanka", "шри-ланк", "шри ланк"],
+    "indonesia": ["indonesia", "bali", "индонез", "бали"],
+    "poland": ["poland", "polish", "польш", "польск"],
+    "czechia": ["czech", "чехи", "чешск"],
+    "hungary": ["hungary", "hungarian", "венгр"],
+    "new zealand": ["new zealand", "новая зеландия", "новой зеландии"],
+    "malaysia": ["malaysia", "малайз"],
+    "georgia": ["georgia", "georgian", "грузи"],
+    "serbia": ["serbia", "serbian", "серби"],
+    "oman": ["oman", "оман"],
+    "singapore": ["singapore", "сингапур"],
+    "uzbekistan": ["uzbekistan", "узбекистан"],
+    "azerbaijan": ["azerbaijan", "азербайджан"],
+    "kyrgyzstan": ["kyrgyzstan", "кыргыз", "киргиз"],
+    "russia": ["russia", "russian", "росси"],
+    "belarus": ["belarus", "беларус", "белорус"],
 }
 
 COMPARE_WORDS = {"compare", "versus", "vs", "difference", "easier", "easiest",
@@ -56,6 +77,8 @@ def countries_mentioned(query: str) -> set[str]:
                 break
     if "schengen" in found and found & {"germany", "france", "italy", "spain", "netherlands", "switzerland"}:
         found.discard("schengen")  # one trip, named country
+    if "thailand" in found:
+        found.discard("thailand") if "taiwan" in found else None
     return found
 
 
