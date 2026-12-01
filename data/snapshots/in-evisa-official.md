@@ -5,7 +5,7 @@ url: https://indianvisaonline.gov.in/evisa/tvoa.html
 organisation: "Government of India (e-Visa)"
 country: "India"
 language: en
-fetched: 2026-11-30
+fetched: 2026-12-01
 tags: ["india", "e-visa"]
 ---
 
@@ -811,7 +811,7 @@ consideration of any kind in return) are allowed.
 - Q33.    How many attendants can come with a patient?
                                         Ans- Only two e-Medical Attendant Visas will be granted against one e-Medical Visa (patient).
 
-Persons holding eVisa will be allowed to enter into India only through the designated international airports (37) namely :
+Persons holding eVisa will be allowed to enter into India only through the designated international airports (39) namely :
 
 - Delhi
 - Mumbai
@@ -849,9 +849,11 @@ Persons holding eVisa will be allowed to enter into India only through the desig
 - Navi Mumbai
 - Bhopal
 - Tirupati
+- Vadodara
+- Rajkot Hirasar
 - Bhogapuram
 
-eVisa facility is also been provided for entry at 38 major Indian seaport for cruise tourists:
+eVisa facility is also been provided for entry at 39 major Indian seaport for cruise tourists:
 
 - Mumbai
 - Cochin
@@ -891,6 +893,7 @@ eVisa facility is also been provided for entry at 38 major Indian seaport for cr
 - Tuna Tekra
 - Dahej
 - Sikka
+- Jaigarh
 
 - Raxaul
 - Rupaidiha

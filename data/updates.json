@@ -1,6 +1,22 @@
 {
-  "checked_at": "2026-11-30T23:45:28+00:00",
+  "checked_at": "2026-12-01T16:18:08+00:00",
   "updates": [
+    {
+      "date": "2026-12-01",
+      "source_id": "in-evisa-official",
+      "title": "Government of India (e-Visa)",
+      "organisation": "Government of India (e-Visa)",
+      "country": "India",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "added_lines": 5,
+      "removed_lines": 2,
+      "samples": [
+        "Persons holding eVisa will be allowed to enter into India only through the designated international airports (39) namely :",
+        "eVisa facility is also been provided for entry at 39 major Indian seaport for cruise tourists:",
+        "Persons holding eVisa will be allowed to enter into India only through the designated international airports (37) namely :",
+        "eVisa facility is also been provided for entry at 38 major Indian seaport for cruise tourists:"
+      ]
+    },
     {
       "date": "2026-11-30",
       "source_id": "in-evisa-official",
