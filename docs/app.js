@@ -208,7 +208,7 @@ $("f").addEventListener("submit", e => {
     if (hit) { renderLLM(q, hit); return; }
   }
   if (CFG.ask_url) {
-    $("status").textContent = "asking the AI (free GitHub Models tier)…";
+    $("status").textContent = "asking the AI (free Cloudflare Workers AI tier)…";
     askProxy(q).then(ok => { if (!ok) renderExtractive(q); })
       .catch(() => renderExtractive(q));
     return;
@@ -280,7 +280,7 @@ function renderLLM(q, hit) {
   const h = document.createElement("p");
   h.className = "meta";
   h.textContent = hit.live
-    ? `AI-composed answer (live, ${hit.model} via free GitHub Models tier, grounded in the sources below).`
+    ? `AI-composed answer (live, ${hit.model} via free Cloudflare Workers AI tier, grounded in the sources below).`
     : `AI-composed answer (precomputed with ${hit.model}, grounded in the sources below).`;
   $("answer").appendChild(h);
   for (const s of hit.sources) {
