@@ -5,7 +5,7 @@ url: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa
 organisation: "Ministry of Foreign Affairs of Turkiye"
 country: "Turkiye"
 language: en
-fetched: 2026-12-01
+fetched: 2026-12-02
 tags: ["turkiye", "visa-free"]
 ---
 
@@ -300,7 +300,7 @@ Ordinary and service/official passport holders are required to have visa to ente
 
 **Mongolia**: Ordinary and official passport holders are exempt from visa up to 30 days for their touristic visits to Türkiye.
 
-**Montenegro**: Official and Ordinary passport holders are exempt from visa for their travels up to 90 days within 6 months starting from the first entry date.
+**Montenegro**: Holders of official passports are exempt from visa for their travels up to 90 days within any 180 days period. Ordinary passport holders are required to obtain visa to enter into Türkiye as of 7 December 2026.
 
 **Morocco**: Ordinary and official passport holders are exempt from visa for their travels up to 90 days.
 

@@ -1,6 +1,20 @@
 {
-  "checked_at": "2026-12-01T16:18:08+00:00",
+  "checked_at": "2026-12-02T15:12:03+00:00",
   "updates": [
+    {
+      "date": "2026-12-02",
+      "source_id": "tr-mfa-visa-info",
+      "title": "Ministry of Foreign Affairs of Turkiye",
+      "organisation": "Ministry of Foreign Affairs of Turkiye",
+      "country": "Turkiye",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "samples": [
+        "**Montenegro**: Holders of official passports are exempt from visa for their travels up to 90 days within any 180 days period. Ordinary passport holders are required to obtain visa to enter into Türkiye as of 7 December ",
+        "**Montenegro**: Official and Ordinary passport holders are exempt from visa for their travels up to 90 days within 6 months starting from the first entry date."
+      ]
+    },
     {
       "date": "2026-12-01",
       "source_id": "in-evisa-official",
