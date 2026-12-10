@@ -5,7 +5,7 @@ url: https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa
 organisation: "Ministry of Foreign Affairs of Turkiye"
 country: "Turkiye"
 language: en
-fetched: 2026-12-02
+fetched: 2026-12-10
 tags: ["turkiye", "visa-free"]
 ---
 
@@ -400,7 +400,7 @@ Ordinary passport holders are required to have visa. Holders of such passports m
 
 **Somalia**: Ordinary and official passport holders are required to have visa to enter Türkiye.
 
-**South Africa**: Ordinary passport holders are required to have visa to enter Türkiye. They can obtain multiple entry sticker visas that allow a 90-day stay from Turkish representations abroad or multiple entry e-visas that allow a 30-day stay via the website [https://dtvgroup.com.tr](https://dtvgroup.com.tr/en/). Official passport holders are exempted from visa for their stays of up to 30 days.
+**South Africa**: Official passport holders are exempt from visa up to 30 days for each entry provided that they do not exceed 90 days in any 180-day period. Ordinary passport holders are required to have visa to enter Türkiye. Ordinary passport holders may obtain e-visa via the website [www.evisa.gov.tr](http://www.evisa.gov.tr/).
 
 **Republic of Korea (South Korea):** Ordinary and official passport holders are exempted from visa for their travels up to 90 days.
 

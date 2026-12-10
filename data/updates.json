@@ -1,6 +1,20 @@
 {
-  "checked_at": "2026-12-09T11:42:06+00:00",
+  "checked_at": "2026-12-10T03:20:22+00:00",
   "updates": [
+    {
+      "date": "2026-12-10",
+      "source_id": "tr-mfa-visa-info",
+      "title": "Ministry of Foreign Affairs of Turkiye",
+      "organisation": "Ministry of Foreign Affairs of Turkiye",
+      "country": "Turkiye",
+      "url": "https://www.mfa.gov.tr/visa-information-for-foreigners.en.mfa",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "samples": [
+        "**South Africa**: Official passport holders are exempt from visa up to 30 days for each entry provided that they do not exceed 90 days in any 180-day period. Ordinary passport holders are required to have visa to enter T",
+        "**South Africa**: Ordinary passport holders are required to have visa to enter Türkiye. They can obtain multiple entry sticker visas that allow a 90-day stay from Turkish representations abroad or multiple entry e-visas "
+      ]
+    },
     {
       "date": "2026-12-02",
       "source_id": "tr-mfa-visa-info",
