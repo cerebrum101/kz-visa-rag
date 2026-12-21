@@ -1,6 +1,20 @@
 {
-  "checked_at": "2026-12-21T05:54:22+00:00",
+  "checked_at": "2026-12-21T15:47:27+00:00",
   "updates": [
+    {
+      "date": "2026-12-21",
+      "source_id": "in-evisa-official",
+      "title": "Government of India (e-Visa)",
+      "organisation": "Government of India (e-Visa)",
+      "country": "India",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "samples": [
+        "Contact number: 99626 56444",
+        "Contact number: 99626 5644"
+      ]
+    },
     {
       "date": "2026-12-10",
       "source_id": "tr-mfa-visa-info",
