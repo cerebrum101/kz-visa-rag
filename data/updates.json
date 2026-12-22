@@ -1,6 +1,20 @@
 {
-  "checked_at": "2026-12-22T14:21:02+00:00",
+  "checked_at": "2026-12-22T23:19:06+00:00",
   "updates": [
+    {
+      "date": "2026-12-22",
+      "source_id": "ca-apply",
+      "title": "Government of Canada (IRCC)",
+      "organisation": "Government of Canada (IRCC)",
+      "country": "Canada",
+      "url": "https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-canada/apply-visitor-visa.html",
+      "added_lines": 1,
+      "removed_lines": 1,
+      "samples": [
+        "- Democratic Republic of Congo",
+        "- Democratic Republic of the Congo"
+      ]
+    },
     {
       "date": "2026-12-21",
       "source_id": "in-evisa-official",

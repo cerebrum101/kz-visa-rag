@@ -5,7 +5,7 @@ url: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-ca
 organisation: "Government of Canada (IRCC)"
 country: "Canada"
 language: en
-fetched: 2026-11-30
+fetched: 2026-12-22
 tags: ["canada", "how-to-apply"]
 ---
 
@@ -100,7 +100,7 @@ Where are you applying from?
 - Cyprus
 - Curacao
 - Czech Republic
-- Democratic Republic of the Congo
+- Democratic Republic of Congo
 - Denmark
 - Djibouti
 - Dominica
