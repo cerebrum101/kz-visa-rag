@@ -9,6 +9,7 @@ import re
 
 from . import llm
 from .index import search
+from .regime import regime_answer, scope_hits, match_destinations, table_rows
 from .synonyms import expand_tokens
 from .text import split_sentences, strip_md_links, tokenize
 
@@ -61,9 +62,38 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str) 
     return scored
 
 
+def _italy_short_stay_fee(query: str, index: dict) -> dict | None:
+    """Quote standard Type-C tariff and age category directly; avoid treaty rates."""
+    if not re.search(r"fee|cost|price|how much|стоимост|сколько|сбор",query,re.I):
+        return None
+    if match_destinations(query,table_rows(index)) != {"Italy"}:
+        return None
+    if not re.search(r"schengen|шенген|type[- ]?c|тип\s*[cс]",query,re.I):
+        return None
+    # Cases claiming exemptions or special nationality arrangements need individualized evidence.
+    if re.search(r"exempt|treaty|agreement|waiv|освобожд|соглашен|льгот",query,re.I):
+        return {"query":query,"mode":"none","extract":[],"sources":[],"hits":[],"notice":"Special fee categories require official eligibility verification."}
+    for p in index["passages"]:
+        if p["source_id"]!="it-ambastana-costa": continue
+        lines=p["text"].splitlines()
+        standard=next((x for x in lines if re.match(r"VISTI SCHENGEN \(TIPO C\):\s*\d+ euro$",x)),None)
+        child=next((x for x in lines if re.match(r"– per i minori di età compresa tra 6 e 12 anni:\s*\d+ euro$",x)),None)
+        if standard and child:
+            return {"query":query,"mode":"extractive","extract":[{"text":standard,"cite":1},{"text":child,"cite":1}],"sources":[{"n":1,**{k:p[k] for k in ("source_id","title","organisation","country","url","fetched")}}],"hits":[{"passage_id":p["id"],"source_id":p["source_id"],"score":None}],"notice":"Standard Type C consular fee and age 6–12 tariff, from dated official snapshot. Other age, special eligibility and additional service charges may differ; verify before paying."}
+    return {"query":query,"mode":"none","extract":[],"sources":[],"hits":[],"notice":"No exact Type C fee categories found."}
+
+
 def compose(query: str, index: dict, k: int = 6, max_sentences: int = 4,
             use_llm: bool = True) -> dict:
-    hits = search(index, query, k=k)
+    if k <= 0 or not query.strip():
+        return {"query": query, "mode": "none", "extract": [], "sources": [], "hits": []}
+    policy = regime_answer(query, index)
+    if policy is not None:
+        return policy
+    fee = _italy_short_stay_fee(query,index)
+    if fee is not None:
+        return fee
+    hits = scope_hits(query, index, search(index, query, k=max(30,k*6)), k)
     if not hits:
         return {"query": query, "mode": "none", "extract": [], "sources": [], "hits": []}
 
@@ -115,17 +145,21 @@ def compose(query: str, index: dict, k: int = 6, max_sentences: int = 4,
 def render(result: dict) -> str:
     """Human-readable rendering for the CLI."""
     if result["mode"] == "none":
-        return ("No matching information found in the snapshot corpus. "
+        return result.get("notice") or ("No matching information found in the snapshot corpus. "
                 "Check the official sources listed in data/sources.json.")
     lines = []
     if result["mode"] == "llm":
         lines.append(result["llm_text"])
     else:
+        if result.get("notice"):
+            lines.append(result["notice"]+"\n")
         for e in result["extract"]:
             lines.append(f"- {e['text']} [{e['cite']}]")
         lines.append("")
-        lines.append("(extractive answer: sentences quoted from the sources below; "
-                     "set GEMINI_API_KEY or OPENAI_API_KEY for composed answers)")
+        if result["mode"] == "regime":
+            lines.append("(passport-specific cells quoted from the frozen official table)")
+        else:
+            lines.append("(extractive answer: source excerpts; verify applicability on the official page)")
     lines.append("")
     lines.append("Sources:")
     for s in result["sources"]:

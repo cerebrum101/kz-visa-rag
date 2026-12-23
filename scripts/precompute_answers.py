@@ -39,14 +39,14 @@ def main() -> int:
     for q in questions:
         result = compose(q, index, use_llm=True)
         if result.get("llm_text"):
-            out[q] = {"answer": result["llm_answer"], "sources": result["sources"],
+            out[q] = {"answer": result["llm_text"], "sources": result["sources"],
                       "model": llm.provider()}
             print(f"ok    {q[:70]}", flush=True)
         else:
             print(f"skip  {q[:70]}", flush=True)
     if out:
         (ROOT / "docs" / "answers.json").write_text(json.dumps(
-            {"provider": llm.provider(), "answers": out}, ensure_ascii=False))
+            {"provider": llm.provider(), "built_at": index.get("built_at"), "answers": out}, ensure_ascii=False))
         print(f"\nwrote docs/answers.json with {len(out)} answers")
     return 0
 
