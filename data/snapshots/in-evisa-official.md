@@ -5,7 +5,7 @@ url: https://indianvisaonline.gov.in/evisa/tvoa.html
 organisation: "Government of India (e-Visa)"
 country: "India"
 language: en
-fetched: 2026-12-21
+fetched: 2026-12-23
 tags: ["india", "e-visa"]
 ---
 
@@ -55,52 +55,52 @@ Print ETA and present at Immigration Check Post where eVisa will be stamped on p
 **Government of India makes no provision of charging of any emergency fees or additional fees for grant of any emergency / express e-visa. 
                                     Those travelling to India are also advised to go through instructions available on the website of Bureau of Immigration at [https://boi.gov.in](https://boi.gov.in).**
 
-- #### 1. One Month e-Tourist Visa For group tourist from oct 15 2021 and for individual tourist from nov 15 2021 Duration: One Month (30 Days). Entries: Multiple Entry, non-extendable and non-convertible
-- #### 2. One year e-Tourist Visa Duration: One year (365 Days) from the date of grant of ETA. Entries: Multiple
-- #### 3. Five years e-Tourist Visa Duration: Five years from the date of grant of ETA. Entries: Multiple
-- Stay:
-                                        Maximum stay in India during one Calender Year should not exceed 180 days for 1 year and 5 year Tourist Visa.
-
-- 
-                                        Duration:
-                                        6 month from the date of grant of ETA.
-- 
-                                        Entries:
-                                        Multiple
-
-- Duration:
-                                        One year (365 days) from the date of grant of ETA.
-- Entries:
-                                        Multiple
-- Stay:
-                                        Continuous stay during each visit shall not exceed 180 days. 
-If the intension is to stay for more then 180 days, shall get registered with FRRO/FRO concerned within two weeks after the expiry of 180 days.
-
-- Duration:
-                                        Thirty days (30 days) from the date of arrival into India.
-- Entries:
-                                        Multiple
-- Note:
-                                        Organizers to upload all details & documentation on the MHA website [(conference.mha.gov.in)](https://conference.mha.gov.in)
-
-- 
-                                        Duration:
-                                        One year (365 Days) from the date of grant of ETA.
-- 
-                                        Entries:
-                                        Multiple
-
-- Duration:
-                                        One year (365 days) from the date of arrival into India.
-- Entries:
-                                        Multiple
-
 - [Useful Web Links](<javascript:void(0);>)
 
 If the applicant is unable to complete his e-visa application form, he may save the application  and may return to complete the application form by clicking the tab at the bottom of page:
 
 
 After your eVisa applications is submitted, the same shall be scrutinized and if any Document/Image is not appropriate, you may be advised on your given e-mail to re-upload the same. To re-upload use the tab at the bottom of the page. Applicant should normally receive this mail within 24 hours.
+
+- #### 1. One Month e-Tourist Visa For group tourist from oct 15 2021 and for individual tourist from nov 15 2021 Duration: One Month (30 Days) from the date of first entry in India. Entries: Multiple Entry, non-extendable and non-convertible
+- #### 2. One year e-Tourist Visa Duration: One year (365 Days) from the date of grant of ETA. Entries: Multiple
+- #### 3. Five years e-Tourist Visa Duration: Five years from the date of grant of ETA. Entries: Multiple
+- Stay:
+                                    Maximum stay in India during one Calender Year should not exceed 180 days for 1 year and 5 year Tourist Visa.
+
+- 
+                                    Duration:
+                                    6 month from the date of grant of ETA.
+- 
+                                    Entries:
+                                    Multiple
+
+- Duration:
+                                    One year (365 days) from the date of grant of ETA.
+- Entries:
+                                    Multiple
+- Stay:
+                                    Continuous stay during each visit shall not exceed 180 days. 
+If the intension is to stay for more then 180 days, shall get registered with FRRO/FRO concerned within two weeks after the expiry of 180 days.
+
+- Duration:
+                                    Thirty days (30 days) from the date of arrival into India.
+- Entries:
+                                    Multiple
+- Note:
+                                    Organizers to upload all details & documentation on the MHA website [(conference.mha.gov.in)](https://conference.mha.gov.in)
+
+- 
+                                    Duration:
+                                    One year (365 Days) from the date of grant of ETA.
+- 
+                                    Entries:
+                                    Multiple
+
+- Duration:
+                                    One year (365 days) from the date of arrival into India.
+- Entries:
+                                    Multiple
 
 1.Albania
 

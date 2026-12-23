@@ -1,6 +1,24 @@
 {
-  "checked_at": "2026-12-23T06:15:46+00:00",
+  "checked_at": "2026-12-23T14:01:18+00:00",
   "updates": [
+    {
+      "date": "2026-12-23",
+      "source_id": "in-evisa-official",
+      "title": "Government of India (e-Visa)",
+      "organisation": "Government of India (e-Visa)",
+      "country": "India",
+      "url": "https://indianvisaonline.gov.in/evisa/tvoa.html",
+      "added_lines": 4,
+      "removed_lines": 4,
+      "samples": [
+        "- [Useful Web Links](<javascript:void(0);>)",
+        "If the applicant is unable to complete his e-visa application form, he may save the application  and may return to complete the application form by clicking the tab at the bottom of page:",
+        "After your eVisa applications is submitted, the same shall be scrutinized and if any Document/Image is not appropriate, you may be advised on your given e-mail to re-upload the same. To re-upload use the tab at the botto",
+        "- #### 1. One Month e-Tourist Visa For group tourist from oct 15 2021 and for individual tourist from nov 15 2021 Duration: One Month (30 Days) from the date of first entry in India. Entries: Multiple Entry, non-extendab",
+        "- #### 1. One Month e-Tourist Visa For group tourist from oct 15 2021 and for individual tourist from nov 15 2021 Duration: One Month (30 Days). Entries: Multiple Entry, non-extendable and non-convertible",
+        "- [Useful Web Links](<javascript:void(0);>)"
+      ]
+    },
     {
       "date": "2026-12-22",
       "source_id": "ca-apply",
