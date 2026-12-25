@@ -1,6 +1,24 @@
 {
-  "checked_at": "2026-12-25T06:27:04+00:00",
+  "checked_at": "2026-12-25T18:52:04+00:00",
   "updates": [
+    {
+      "date": "2026-12-25",
+      "source_id": "th-embassy-astana",
+      "title": "Royal Thai Embassy in Astana",
+      "organisation": "Royal Thai Embassy in Astana",
+      "country": "Thailand",
+      "url": "https://astana.thaiembassy.org/en/publicservice/32089-general-information",
+      "added_lines": 6,
+      "removed_lines": 39,
+      "samples": [
+        "ปิดปรับปรุงระบบชั่วคราวเพื่อเพิ่มประสิทธิภาพ",
+        "ในวันที่ 25–26 ธ.ค. 2569 เวลา 22.00 – 08.00 น. (เวลาประเทศไทย)",
+        "System maintenance is scheduled to improve performance.",
+        "25 DEC 2026, 22:00 hrs. – 26 DEC 2026, 08:00 hrs. (Thailand time, GMT+7)",
+        "Copyright© 2012–2024 Ministry of Foreign Affairs, Kingdom of Thailand. All rights reserved.",
+        "Ministry of Foreign Affairs Sri Ayudhya Road, Bangkok 10400 Thailand. Tel 0-2203-5000 Thailand."
+      ]
+    },
     {
       "date": "2026-12-23",
       "source_id": "in-evisa-official",
