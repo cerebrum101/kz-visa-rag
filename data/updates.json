@@ -1,6 +1,24 @@
 {
-  "checked_at": "2026-12-25T18:52:04+00:00",
+  "checked_at": "2026-12-26T06:14:03+00:00",
   "updates": [
+    {
+      "date": "2026-12-26",
+      "source_id": "th-embassy-astana",
+      "title": "Royal Thai Embassy in Astana",
+      "organisation": "Royal Thai Embassy in Astana",
+      "country": "Thailand",
+      "url": "https://astana.thaiembassy.org/en/publicservice/32089-general-information",
+      "added_lines": 39,
+      "removed_lines": 6,
+      "samples": [
+        "วันที่นำเข้าข้อมูล 15 Sep 2019",
+        "วันที่ปรับปรุงข้อมูล 27 Feb 2025",
+        "<u>General Information</u>",
+        "- Your passport must be valid with at least 6 months by the date of arrival to Thailand.",
+        "- In the Republic of Kazakhstan applicants can obtain visa to enter Thailand only from Royal Thai Embassy in Astana.",
+        "- Since 2024, Thailand announced the waiving of visas for Kazakhstan tourists to stay for up to 30 days per visit."
+      ]
+    },
     {
       "date": "2026-12-25",
       "source_id": "th-embassy-astana",
