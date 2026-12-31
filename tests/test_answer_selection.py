@@ -1,0 +1,107 @@
+"""Selection rules that keep an extractive answer quotable.
+
+These tests pin the three ways the answerer used to quote the wrong thing:
+page furniture, sources about a different country, and a currency name that
+reads like a destination.
+"""
+import pathlib
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent.parent))
+
+from visa_rag.answer import MAX_PER_PASSAGE, compose
+from visa_rag.index import build_index
+
+FILLER = "Applications are made online and the decision is sent by email. " * 4
+
+
+def _write(directory: pathlib.Path, name: str, meta: dict, body: str) -> None:
+    front = "\n".join(f"{k}: {v}" for k, v in meta.items())
+    (directory / name).write_text(f"---\n{front}\n---\n\n{body}")
+
+
+def _index(tmp_path, pages):
+    d = tmp_path / "snap"
+    d.mkdir()
+    for name, meta, body in pages:
+        _write(d, name, meta, body)
+    return build_index(d)
+
+
+UK = (
+    "uk-page.md",
+    {"source_id": "uk-page", "title": "\"UK visitor visa\"", "url": "https://gov.example/uk",
+     "organisation": "\"UK Gov\"", "country": "\"United Kingdom\"", "language": "en",
+     "fetched": "2026-12-01"},
+    "# Visitor visa\n\nA Standard Visitor visa costs 115 GBP for a visit of up to 6 months. "
+    "You can apply online before you travel. " + FILLER +
+    "\n\n# Page furniture\n\n!Woman at the train station, holding travel documents. "
+    "This website uses cookies to improve your experience. See the options below: "
+    "Follow us on social media for visa updates and news. " + FILLER,
+)
+
+INDIA = (
+    "in-page.md",
+    {"source_id": "in-page", "title": "\"India e-Visa\"", "url": "https://ind.example/evisa",
+     "organisation": "\"Indian Embassy\"", "country": "\"India\"", "language": "en",
+     "fetched": "2026-12-01"},
+    "# e-Visa fees\n\nДля граждан Казахстана оплата составляет 80 долларов США за электронную визу. "
+    "The India e-Visa application is filed online and approved by email. " + FILLER,
+)
+
+AGGREGATOR = (
+    "kz-page.md",
+    {"source_id": "kz-page", "title": "\"Kazakhstan outbound rules\"", "url": "https://mfa.example/list",
+     "organisation": "\"Kazakhstan MFA\"", "country": "\"Kazakhstan (outbound)\"", "language": "en",
+     "fetched": "2026-12-01"},
+    "# Visa-free travel\n\nGeorgia allows Kazakhstan citizens to stay visa-free for up to 90 days. "
+    "The same list names Serbia and Oman with shorter stays. " + FILLER,
+)
+
+
+def test_page_furniture_is_never_quoted(tmp_path):
+    index = _index(tmp_path, [UK])
+    result = compose("how much is a UK visitor visa", index, use_llm=False)
+    texts = " ".join(e["text"] for e in result["extract"]).lower()
+    assert "115 gbp" in texts
+    for junk in ("!woman", "cookies", "follow us", "see the options"):
+        assert junk not in texts
+
+
+def test_source_about_another_country_is_not_quoted(tmp_path):
+    index = _index(tmp_path, [UK, INDIA])
+    result = compose("how much is a UK visitor visa", index, use_llm=False)
+    cited = {s["source_id"] for e in result["extract"]
+             for s in result["sources"] if s["n"] == e["cite"]}
+    assert "uk-page" in cited
+    assert "in-page" not in cited
+
+
+def test_currency_name_is_not_a_destination(tmp_path):
+    # "долларов США" (US dollars) must not make an Indian page a US source
+    index = _index(tmp_path, [UK, INDIA])
+    result = compose("Сколько стоит виза США для гражданина Казахстана?", index, use_llm=False)
+    cited = {s["source_id"] for e in result["extract"]
+             for s in result["sources"] if s["n"] == e["cite"]}
+    assert "in-page" not in cited
+
+
+def test_aggregator_page_may_answer_any_destination(tmp_path):
+    index = _index(tmp_path, [UK, AGGREGATOR])
+    result = compose("Do citizens of Kazakhstan need a visa for Georgia?", index, use_llm=False)
+    texts = " ".join(e["text"] for e in result["extract"]).lower()
+    assert "georgia" in texts
+
+
+def test_at_most_two_sentences_per_passage(tmp_path):
+    body = ("# Fees\n\nA Standard Visitor visa costs 115 GBP for up to 6 months. "
+            "The fee is paid online when the application is submitted. "
+            "A long-stay visitor visa costs 1279 GBP and is decided in three weeks. "
+            + FILLER)
+    index = _index(tmp_path, [UK[:2] + (body,)])
+    result = compose("how much is a UK visitor visa", index, use_llm=False)
+    per_cite = {}
+    for e in result["extract"]:
+        per_cite[e["cite"]] = per_cite.get(e["cite"], 0) + 1
+    assert per_cite, "expected an extract"
+    assert max(per_cite.values()) <= MAX_PER_PASSAGE
