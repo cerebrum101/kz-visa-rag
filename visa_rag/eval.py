@@ -67,3 +67,7 @@ def main(argv=None) -> int:
           and report["extract_keyword_rate"] >= args.min_extract
           and report["forbidden_citation_rate"] <= args.max_forbidden)
     return 0 if ok else 1
+
+
+if __name__ == "__main__":  # python -m visa_rag.eval used to exit 0 doing nothing
+    raise SystemExit(main())

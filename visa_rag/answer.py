@@ -83,6 +83,25 @@ def _intent_boost(query: str, sentence: str) -> float:
     return boost
 
 
+# A fee table is laid out one cell per line, so the amount often lands alone on
+# its own line and the label that says what it pays for is the line above.
+_BARE_VALUE = re.compile(r"^[-–—•*\s]*[\$€£₸]?\s?\d[\d.,]*\s*"
+                         r"(usd|eur|gbp|kzt|tenge|dollars?|euros?|pounds?|доллар\w*|евро|тенге)?"
+                         r"\s*[.)]?$", re.I)
+
+
+def _rejoin_values(sentences: list[str]) -> list[str]:
+    """Put a table's bare amount back on the sentence that names it."""
+    out = []
+    for sentence in sentences:
+        stripped = sentence.strip()
+        if out and stripped and _BARE_VALUE.match(stripped) and len(stripped) <= 14:
+            out[-1] = out[-1].rstrip() + " " + stripped
+            continue
+        out.append(sentence)
+    return out
+
+
 def _is_furniture(clean: str) -> bool:
     """True for sentences that are page chrome, headings or fragments."""
     if clean.startswith("!"):
@@ -158,7 +177,7 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
         # rank by retrieval, but let a well-matching sentence from a slightly
         # weaker passage beat a generic one from the top passage
         passage_weight = (hit["score"] / top) ** 1.5
-        for sent in split_sentences(hit["text"]):
+        for sent in _rejoin_values(split_sentences(hit["text"])):
             clean = strip_md_links(sent)
             if sent.startswith("[") and "·" in sent:
                 continue  # passage context line, not content
