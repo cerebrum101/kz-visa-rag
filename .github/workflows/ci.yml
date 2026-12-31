@@ -14,4 +14,4 @@ jobs:
       - run: pip install pytest
       - run: python -m pytest tests -q
       - run: python -m visa_rag build
-      - run: python -m visa_rag eval --min-retrieval 0.85 --min-extract 0.70 --max-forbidden 0
+      - run: python -m visa_rag eval --min-retrieval 0.85 --min-extract 0.72 --max-forbidden 0
