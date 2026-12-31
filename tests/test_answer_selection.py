@@ -59,6 +59,31 @@ AGGREGATOR = (
 )
 
 
+US_FEES = (
+    "us-fees.md",
+    {"source_id": "us-fees", "title": "\"Visa fees\"", "url": "https://state.example/fees",
+     "organisation": "\"U.S. Department of State\"", "country": "\"United States\"",
+     "language": "en", "fetched": "2026-12-01"},
+    "# Fees\n\nNonimmigrant visa application processing fee (non-refundable):\n$185.00\n\n"
+    "Petition based visa categories:\n$205.00\n\n" + FILLER,
+)
+
+
+def test_an_amount_on_its_own_line_is_quoted_with_what_it_pays_for(tmp_path):
+    """A fee table puts the figure on its own line; quoting "$185.00" alone says nothing."""
+    index = _index(tmp_path, [US_FEES])
+    result = compose("How much does a US visa cost?", index, use_llm=False)
+    quoted = " ".join(e["text"] for e in result["extract"])
+    assert "185" in quoted
+    assert any("processing fee" in e["text"] and "185" in e["text"] for e in result["extract"])
+
+
+def test_a_bare_amount_is_not_promoted_into_an_answer_by_itself(tmp_path):
+    index = _index(tmp_path, [US_FEES])
+    result = compose("How much does a US visa cost?", index, use_llm=False)
+    assert all(e["text"].strip() not in ("$185.00", "$205.00") for e in result["extract"])
+
+
 def test_page_furniture_is_never_quoted(tmp_path):
     index = _index(tmp_path, [UK])
     result = compose("how much is a UK visitor visa", index, use_llm=False)
