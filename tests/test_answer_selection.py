@@ -84,6 +84,30 @@ def test_a_bare_amount_is_not_promoted_into_an_answer_by_itself(tmp_path):
     assert all(e["text"].strip() not in ("$185.00", "$205.00") for e in result["extract"])
 
 
+ITALY = (
+    "it-fees.md",
+    {"source_id": "it-fees", "title": "\"Visti Schengen\"", "url": "https://amb.example/costi",
+     "organisation": "\"Ambasciata d'Italia\"", "country": "\"Italy\"", "language": "it",
+     "fetched": "2026-12-01"},
+    "# Costi\n\nVISTI SCHENGEN (TIPO C): 90 euro\n\nMODALITA DI PAGAMENTO\n\n"
+    "Il pagamento avviene presso gli uffici del fornitore. " + FILLER,
+)
+
+
+def test_a_price_row_in_capitals_is_an_answer(tmp_path):
+    """An ALL-CAPS line with a figure is a fee row, not a heading."""
+    index = _index(tmp_path, [ITALY])
+    result = compose("How much does an Italian Schengen visa type C cost?", index, use_llm=False)
+    quoted = " ".join(e["text"] for e in result["extract"])
+    assert "90 euro" in quoted
+
+
+def test_a_heading_in_capitals_is_still_skipped(tmp_path):
+    index = _index(tmp_path, [ITALY])
+    result = compose("How much does an Italian Schengen visa type C cost?", index, use_llm=False)
+    assert all("MODALITA DI PAGAMENTO" not in e["text"] for e in result["extract"])
+
+
 def test_page_furniture_is_never_quoted(tmp_path):
     index = _index(tmp_path, [UK])
     result = compose("how much is a UK visitor visa", index, use_llm=False)
