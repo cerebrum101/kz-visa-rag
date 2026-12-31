@@ -102,6 +102,46 @@ def _rejoin_values(sentences: list[str]) -> list[str]:
     return out
 
 
+# A city block on an embassy page is a short line that names the place, with the
+# address underneath it: "Astana" then "Address: Kabanbay Batyr avenue 6/1".
+_PLACE_HEADING = re.compile(r"^[^\W\d_][\w \-'’.]{0,29}$")
+
+
+# "in Astana", "at the centre in Almaty", "в Астане": the word a question uses
+# when it asks where something is.
+_LOCATIVE = re.compile(r"\b(?:in|at|to|near|from|в|во|на)\s+([^\W\d_][\w\-']{2,})", re.I)
+
+
+def _place_scope(query: str, sentences: list[str]) -> set[str]:
+    """The place the question asks about, when the page lays places out as headings.
+
+    Only fires when a one-word heading in the passage is the place the question
+    names after a locative ("in Astana"): an embassy page that lists Almaty,
+    Astana and Atyrau one under the other can otherwise hand back the address of
+    the wrong city, which is worse than no answer at all. A heading like "Cost"
+    or "Fees" is not a place and must not narrow anything.
+    """
+    wanted = {m.group(1).lower() for m in _LOCATIVE.finditer(query)}
+    if not wanted:
+        return set()
+    heads = {_heading(s).rstrip(".") for s in sentences
+             if _PLACE_HEADING.match(_heading(s)) and " " not in _heading(s)}
+    return {h for h in heads if len(h) >= 4 and h in wanted}
+
+
+def _heading(sentence: str) -> str:
+    """A line stripped of markdown emphasis, so "**Astana**" reads as "Astana"."""
+    return sentence.strip().strip("*|#_ ").strip().lower()
+
+
+def _nearest_heading(sentences: list[str], upto: int) -> str:
+    for j in range(upto - 1, -1, -1):
+        candidate = sentences[j].strip().strip("*|#_ ").strip()
+        if _PLACE_HEADING.match(candidate.lower()):
+            return candidate
+    return ""
+
+
 def _is_furniture(clean: str) -> bool:
     """True for sentences that are page chrome, headings or fragments."""
     if clean.startswith("!"):
@@ -177,7 +217,9 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
         # rank by retrieval, but let a well-matching sentence from a slightly
         # weaker passage beat a generic one from the top passage
         passage_weight = (hit["score"] / top) ** 1.5
-        for sent in _rejoin_values(split_sentences(hit["text"])):
+        sentences = _rejoin_values(split_sentences(hit["text"]))
+        scope = _place_scope(query, sentences)
+        for sent_idx, sent in enumerate(sentences):
             clean = strip_md_links(sent)
             if sent.startswith("[") and "·" in sent:
                 continue  # passage context line, not content
@@ -204,6 +246,17 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
             if align == 0.0:
                 continue
             gain *= _intent_boost(query, clean) * align
+            if scope:
+                heading = _nearest_heading(sentences, sent_idx)
+                in_scope = any(p in heading.lower() or p in clean.lower() for p in scope)
+                if not in_scope:
+                    continue  # an address under another city's heading
+                heading = heading.rstrip(".").strip()
+                if heading and not any(p in clean.lower() for p in scope):
+                    # the page lists addresses city by city; an address on its own
+                    # does not say which city it is in, so carry the heading in
+                    clean = f"{heading}: {clean}"
+                gain *= 1.25
             scored.append((passage_weight * gain / (1 + 0.03 * len(toks)), clean, h_idx))
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored
