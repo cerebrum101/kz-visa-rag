@@ -72,6 +72,17 @@ def search(index: dict, query: str, k: int = 6) -> list[dict]:
             elif len(mentioned) == 1:
                 score *= 0.55  # one destination named; off-country passage
         boosted.append((i, score))
+    # "Do citizens of Kazakhstan need a visa for X" is answered by the row about
+    # Kazakhstan in the destination's own country list, which ranks poorly on
+    # its own because the list mentions every other country too.
+    asks_nationality = re.search(r"kazakh|казахстан|казах", query.lower()) is not None
+    if asks_nationality:
+        for idx_, score in boosted:
+            text = index["passages"][idx_]["text"]
+            if re.search(r"kazakh|казахстан|казах", text, re.I) and re.search(
+                    r"exempt|visa[- ]free|without a visa|required|need[s]?|e-?visa|on arrival|up to \d+ days",
+                    text, re.I):
+                boosted = [(i, sc * 1.9 if i == idx_ else sc) for i, sc in boosted]
     boosted.sort(key=lambda kv: kv[1], reverse=True)
     out = []
     for i, score in boosted[:k]:
