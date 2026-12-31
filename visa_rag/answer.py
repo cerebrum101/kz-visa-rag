@@ -182,8 +182,12 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
             if sent.startswith("[") and "·" in sent:
                 continue  # passage context line, not content
             alpha = [c for c in clean if c.isalpha()]
-            if alpha and sum(c.isupper() for c in alpha) / len(alpha) > 0.6:
-                continue  # ALL-CAPS heading or notice banner, not a sentence
+            if (alpha and sum(c.isupper() for c in alpha) / len(alpha) > 0.6
+                    and not re.search(r"\d", clean)):
+                # An ALL-CAPS heading is page furniture; an ALL-CAPS line that
+                # carries a figure is a price table row and an answer
+                # ("VISTI SCHENGEN (TIPO C): 90 euro").
+                continue
             clean = clean.strip("*|# ").strip()
             toks = tokenize(clean)
             if not (30 <= len(clean) <= 400) or len(toks) < 5:
