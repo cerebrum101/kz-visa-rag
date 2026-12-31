@@ -154,3 +154,27 @@ def test_at_most_two_sentences_per_passage(tmp_path):
         per_cite[e["cite"]] = per_cite.get(e["cite"], 0) + 1
     assert per_cite, "expected an extract"
     assert max(per_cite.values()) <= MAX_PER_PASSAGE
+
+
+ITALY_CENTRES = (
+    "it-page.md",
+    {"source_id": "it-page", "title": "\"Italy visa application centre\"",
+     "url": "https://it.example/vac", "organisation": "\"Italian Embassy\"",
+     "country": "\"Italy\"", "language": "en", "fetched": "2026-12-01"},
+    "# Visa application centres\n\nThe VFS offices are located at:\n\n**Almaty**\n\n"
+    "Address: Office 03-33, 4th floor Forum Mall, Seifullin ave. 617\n\n"
+    "**Astana**\n\nAddress: Kabanbay Batyr avenue 6/1, Business Centre Kaskad, Office 52\n\n"
+    "**Atyrau**\n\nAddress: Ground floor Business Center Avangard, Kurmangazy str.12B\n\n"
+    "The centre is open from Monday to Friday and appointments are made online. " + FILLER,
+)
+
+
+def test_an_address_under_another_city_heading_is_not_quoted(tmp_path):
+    """The page lists one address per city; the Astana question gets the Astana one."""
+    index = _index(tmp_path, [ITALY_CENTRES])
+    extract = " ".join(e["text"] for e in
+                       compose("Where is the Italy visa application centre in Astana?",
+                               index, k=5, use_llm=False)["extract"])
+    assert "Kabanbay" in extract
+    assert "Avangard" not in extract  # the Atyrau address
+    assert "Seifullin" not in extract  # the Almaty address
