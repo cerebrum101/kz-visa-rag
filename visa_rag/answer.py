@@ -40,7 +40,25 @@ _PLACE = re.compile(
     r"astana|almaty|астана|алматы|street|strasse|avenue|улица|проспект|floor|office", re.I
 )
 
+_VISA_CLASS = re.compile(
+    r"subclass\s*\d{2,3}"
+    r"|(visitor|tourist|transit|student|work|business)\s+visa"
+    r"|visa\s+stream|tourist\s+stream"
+    r"|e-?visa|\beta\b|schengen\s+visa|visa\s+type\s+[A-D]"
+    r"|виз[аы]\s+(типа|категории)?\s*[A-D]\b",
+    re.I,
+)
+# A rule about the traveller's own passport answers "do I need a visa" questions.
+_NATIONALITY_RULE = re.compile(
+    r"(kazakh|казахстан|казах)\w*[^.]{0,160}?"
+    r"(exempt|visa[- ]free|without a visa|no visa|required?|need a visa|e-?visa|must obtain|visa on arrival)",
+    re.I,
+)
+
 _INTENTS = [
+    (re.compile(r"which\s+(\w+\s+){0,2}visa|what\s+(\w+\s+){0,2}visa|kind of visa|type of visa"
+                r"|какую визу|какая виза"), _VISA_CLASS, 3.5),
+    (re.compile(r"do i need a visa|need a visa|visa[- ]free|без визы|нужна ли виза"), _NATIONALITY_RULE, 3.0),
     (re.compile(r"cost|fee|price|much|сколько|стоит|стоимость"), _MONEY, 4.0),
     (re.compile(r"how long|processing|duration|долго|срок|рассмотр"), _DAYS, 3.0),
     (re.compile(r"where|address|located|где|адрес|находится"), _PLACE, 2.5),
@@ -132,12 +150,14 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
     """Score sentences of the top passages, weighted by passage rank and intent."""
     mentioned = mentioned or set()
     top = hits[0]["score"] if hits else 1.0
-    floor = PASSAGE_FLOOR if floor is None else floor
+    floor = floor if floor is not None else 0.1
     scored = []
     for h_idx, hit in enumerate(hits):
         if hit["score"] < floor * top:
-            continue  # off-topic passage
-        passage_weight = hit["score"] / top
+            continue  # far off-topic passage
+        # rank by retrieval, but let a well-matching sentence from a slightly
+        # weaker passage beat a generic one from the top passage
+        passage_weight = (hit["score"] / top) ** 1.5
         for sent in split_sentences(hit["text"]):
             clean = strip_md_links(sent)
             if sent.startswith("[") and "·" in sent:
@@ -166,8 +186,19 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
     return scored
 
 
+_WHICH_VISA = re.compile(
+    r"which\s+(\w+\s+){0,2}visa|what\s+(\w+\s+){0,2}visa|kind of visa|type of visa"
+    r"|какую визу|какая виза",
+    re.I,
+)
+
+
 def compose(query: str, index: dict, k: int = 6, max_sentences: int = 4,
             use_llm: bool = True) -> dict:
+    if _WHICH_VISA.search(query):
+        # the page that defines the visa often ranks below the six best
+        # passages, which are its sub-sections; widen before answering
+        k = max(k, 10)
     hits = search(index, query, k=k)
     if not hits:
         return {"query": query, "mode": "none", "extract": [], "sources": [], "hits": []}
@@ -193,20 +224,17 @@ def compose(query: str, index: dict, k: int = 6, max_sentences: int = 4,
     extract, per_passage, seen_norm = [], {}, set()
     # A strict passage floor keeps the answer tight; when it leaves the answer
     # nearly empty, widen the search rather than show one lonely sentence.
-    for floor in (PASSAGE_FLOOR, 0.25, 0.1):
-        for score, sent, h_idx in _sentence_scores(q_idf, hits, query, mentioned, floor):
-            if len(extract) >= max_sentences:
-                break
-            if per_passage.get(h_idx, 0) >= MAX_PER_PASSAGE:
-                continue
-            norm = sent.lower()[:60]
-            if norm in seen_norm:
-                continue
-            seen_norm.add(norm)
-            per_passage[h_idx] = per_passage.get(h_idx, 0) + 1
-            extract.append({"text": sent, "cite": seen[hits[h_idx]["source_id"]]})
-        if len(extract) >= min(2, max_sentences):
+    for score, sent, h_idx in _sentence_scores(q_idf, hits, query, mentioned):
+        if len(extract) >= max_sentences:
             break
+        if per_passage.get(h_idx, 0) >= MAX_PER_PASSAGE:
+            continue
+        norm = sent.lower()[:60]
+        if norm in seen_norm:
+            continue
+        seen_norm.add(norm)
+        per_passage[h_idx] = per_passage.get(h_idx, 0) + 1
+        extract.append({"text": sent, "cite": seen[hits[h_idx]["source_id"]]})
 
     result = {
         "query": query,
