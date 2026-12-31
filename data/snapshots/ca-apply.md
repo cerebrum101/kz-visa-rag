@@ -5,7 +5,7 @@ url: https://www.canada.ca/en/immigration-refugees-citizenship/services/visit-ca
 organisation: "Government of Canada (IRCC)"
 country: "Canada"
 language: en
-fetched: 2026-12-22
+fetched: 2026-12-31
 tags: ["canada", "how-to-apply"]
 ---
 
@@ -92,7 +92,6 @@ Where are you applying from?
 - China (People’s Republic of)
 - Colombia
 - Comoros Island
-- Congo
 - Costa Rica
 - Côte d’Ivoire
 - Croatia
@@ -202,6 +201,7 @@ Where are you applying from?
 - Puerto Rico
 - Qatar
 - Republic of Korea
+- Republic of the Congo
 - Romania
 - Russia
 - Rwanda

@@ -5,22 +5,18 @@ url: https://evisa.imigrasi.go.id/
 organisation: "Directorate General of Immigration of Indonesia (e-Visa)"
 country: "Indonesia"
 language: en
-fetched: 2026-12-01
+fetched: 2026-12-31
 tags: ["indonesia", "e-visa"]
 ---
 
-Explore and apply for a suitable visa. The requirement documents should be prepared.
+**Announcement:**
 
-Make Visa fee payment by SIMPONI or Mastercard, Visa or JCB credit/debit card.
+Visa processing will be temporarily closed from the 1st (Friday) to the 5th (Tuesday) of January 2027 due to the public holiday and collective leave of New Year’s Day and Isra Mi'raj Prophet Muhammad 1448 H.
 
-Once approved, a link to download the visa will be sent to your email.
+However, visa exemption and visa on arrival services are still accessible.
 
-Golden Visa is Available Visa Exemption for ASEAN Foreigner is Available Bridging Stay Permit is Available
+We will resume regular operation on 6th (Wednesday) January, 2027.
 
-You can track your visa application status online.
+Note:
 
-Electronic Visa on Arrival (e-VOA) application can be done simultaneously for 5 people
-
-Arrival Card Submission is Required
-
-All travellers are required to submit an arrival card within 3 (three) days prior arrival in Indonesia
+Visa applications received on 28st (Monday) to 31st (Thursday) of December 2026, will start to be processed on 06th (wednesday) January, 2027.
