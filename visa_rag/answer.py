@@ -4,41 +4,138 @@ Extractive mode (default, fully offline): picks the strongest sentences from
 the top retrieved passages and presents them with numbered citations to the
 official sources they came from. LLM mode composes fluently via llm.py when
 credentials exist; citations still point at the same source list.
+
+Selection rules that keep an extractive answer honest:
+
+* a sentence must come from a passage that is close to the best retrieval
+  score, so weak tail hits cannot contribute;
+* when the question names one destination, sentences from sources about a
+  different country are dropped instead of being quoted at the reader;
+* page furniture (image alt text, cookie/newsletter banners, navigation
+  asides), headings and sentence fragments are not answers and are skipped;
+* at most two sentences per passage, the second discounted, so one verbose
+  page cannot crowd out the other sources.
 """
 import re
 
 from . import llm
 from .index import search
+from .router import COUNTRY_MARKERS, countries_mentioned
 from .synonyms import expand_tokens
 from .text import split_sentences, strip_md_links, tokenize
 
+MAX_PER_PASSAGE = 2
+PASSAGE_FLOOR = 0.45  # a passage must score at least this share of the best hit
+
+_MONEY = re.compile(
+    r"(\$|€|£|₸)\s?\d"
+    r"|\d[\d.,]*\s?(usd|eur|gbp|kzt|tenge|us dollars?|dollars?|euros?|pounds?"
+    r"|доллар\w*|евро|тенге|фунт\w*)",
+    re.I,
+)
+_DAYS = re.compile(
+    r"\d+\s*(working |business )?(days|weeks|months)|рабочих дней|дней|недел\w*|месяц\w*", re.I
+)
+_PLACE = re.compile(
+    r"astana|almaty|астана|алматы|street|strasse|avenue|улица|проспект|floor|office", re.I
+)
+
 _INTENTS = [
-    (re.compile(r"cost|fee|price|much|сколько|стоит|стоимость"),
-     re.compile(r"(\$|€|£)\s?\d|\d[\d.,]*\s?(usd|eur|euro|gbp|доллар\w*|евро|тенге|сом)", re.I),
-     4.0),
-    (re.compile(r"how long|processing|duration|долго|срок|рассмотр"),
-     re.compile(r"\d+\s*(working |business )?(days|weeks|months)|рабочих дней|дней|недел\w*|месяц\w*", re.I),
-     3.0),
-    (re.compile(r"where|address|located|где|адрес|находится"),
-     re.compile(r"astana|almaty|астана|алматы|street|strasse|avenue|улица|проспект|floor|office", re.I),
-     2.5),
+    (re.compile(r"cost|fee|price|much|сколько|стоит|стоимость"), _MONEY, 4.0),
+    (re.compile(r"how long|processing|duration|долго|срок|рассмотр"), _DAYS, 3.0),
+    (re.compile(r"where|address|located|где|адрес|находится"), _PLACE, 2.5),
 ]
+
+# Page furniture and navigation asides that survive sentence splitting.
+_BOILERPLATE = re.compile(
+    r"cookie|newsletter|subscribe|all rights reserved|follow us|click here|sign up"
+    r"|advise the security staff|additional fee requirement|this (website|site) uses"
+    r"|privacy policy|terms of (use|service)|share this|back to top|skip to (content|main)"
+    r"|javascript|browser|accessibility|sitemap",
+    re.I,
+)
 
 
 def _intent_boost(query: str, sentence: str) -> float:
     boost = 1.0
+    q = query.lower()
     for intent_re, sent_re, mult in _INTENTS:
-        if intent_re.search(query.lower()) and sent_re.search(sentence):
+        if intent_re.search(q) and sent_re.search(sentence):
             boost = max(boost, mult)
     return boost
 
 
-def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str) -> list[tuple[float, str, int]]:
+def _is_furniture(clean: str) -> bool:
+    """True for sentences that are page chrome, headings or fragments."""
+    if clean.startswith("!"):
+        return True  # image alt text ("!Woman at the train station")
+    if _BOILERPLATE.search(clean):
+        return True
+    if clean.lstrip('"\'«„““”').strip()[:1].islower():
+        return True  # continuation of a sentence that was split
+    if clean.endswith((":", ";", ",")):
+        return True  # lead-in to a list, not an answer
+    if (not clean.endswith((".", "!", "?", ")", "”", '"')) and len(clean) < 90
+            and not re.search(r"\d", clean)):
+        return True  # fragment with no predicate and no figure
+    return False
+
+
+# Countries the corpus writes out in full under a different name.
+_COUNTRY_ALIASES = {
+    "us": ("united states", "usa", "america"),
+    "uk": ("united kingdom", "great britain", "britain", "england"),
+    "uae": ("united arab emirates",),
+    "turkiye": ("turkiye", "turkey"),
+    "korea": ("korea", "south korea", "republic of korea"),
+    "czechia": ("czechia", "czech republic"),
+    "new zealand": ("new zealand",),
+    "sri lanka": ("sri lanka",),
+    "netherlands": ("netherlands", "holland"),
+}
+# Outbound aggregator pages list rules for every destination, so their country
+# label says nothing about which destination a passage is about.
+_AGGREGATOR_PREFIXES = ("kazakhstan",)
+
+
+def _marker_hit(marker: str, hay: str) -> bool:
+    if re.fullmatch(r"[a-z.]{2,5}", marker):
+        return re.search(r"\b" + re.escape(marker.rstrip(".")) + r"\b", hay) is not None
+    return marker in hay
+
+
+def _is_country_of(country: str, key: str) -> bool:
+    """True when a corpus country label names the country the question asks about."""
+    if country.startswith(_AGGREGATOR_PREFIXES):
+        return True
+    names = _COUNTRY_ALIASES.get(key, ())
+    if any(n in country for n in names):
+        return True
+    if country.startswith(key):
+        return True
+    return any(_marker_hit(m, country) for m in COUNTRY_MARKERS.get(key, ()))
+
+
+def _country_alignment(hit: dict, mentioned: set[str], sentence: str) -> float:
+    """1.2 for a source about the destination, 1.0 for neutral, 0.0 for a mismatch."""
+    if len(mentioned) != 1:
+        return 1.0
+    country = (hit.get("country") or "").strip().lower()
+    if not country:
+        return 1.0
+    return 1.2 if _is_country_of(country, next(iter(mentioned))) else 0.0
+
+
+def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str,
+                     mentioned: set[str] | None = None,
+                     floor: float | None = None) -> list[tuple[float, str, int]]:
     """Score sentences of the top passages, weighted by passage rank and intent."""
+    mentioned = mentioned or set()
     top = hits[0]["score"] if hits else 1.0
+    floor = PASSAGE_FLOOR if floor is None else floor
     scored = []
     for h_idx, hit in enumerate(hits):
-        if hit["score"] < 0.35 * top:
+        if hit["score"] < floor * top:
             continue  # off-topic passage
         passage_weight = hit["score"] / top
         for sent in split_sentences(hit["text"]):
@@ -52,10 +149,18 @@ def _sentence_scores(query_idf: dict[str, float], hits: list[dict], query: str) 
             toks = tokenize(clean)
             if not (30 <= len(clean) <= 400) or len(toks) < 5:
                 continue
-            gain = sum(query_idf.get(t, 0.0) for t in set(toks))
+            if _is_furniture(clean):
+                continue
+            matched = {t for t in set(toks) if t in query_idf}
+            gain = sum(query_idf[t] for t in matched)
             if gain <= 0:
                 continue
-            gain *= _intent_boost(query, clean)
+            # a sentence that covers more of the question beats one that repeats a single term
+            gain *= 1 + 0.6 * (len(matched) / max(len(query_idf), 1))
+            align = _country_alignment(hit, mentioned, clean)
+            if align == 0.0:
+                continue
+            gain *= _intent_boost(query, clean) * align
             scored.append((passage_weight * gain / (1 + 0.03 * len(toks)), clean, h_idx))
     scored.sort(key=lambda x: x[0], reverse=True)
     return scored
@@ -84,18 +189,24 @@ def compose(query: str, index: dict, k: int = 6, max_sentences: int = 4,
                 "url": hit["url"], "fetched": hit["fetched"],
             })
 
-    extract, used_passages, seen_norm = [], set(), set()
-    for score, sent, h_idx in _sentence_scores(q_idf, hits, query):
-        if len(extract) >= max_sentences:
+    mentioned = countries_mentioned(query)
+    extract, per_passage, seen_norm = [], {}, set()
+    # A strict passage floor keeps the answer tight; when it leaves the answer
+    # nearly empty, widen the search rather than show one lonely sentence.
+    for floor in (PASSAGE_FLOOR, 0.25, 0.1):
+        for score, sent, h_idx in _sentence_scores(q_idf, hits, query, mentioned, floor):
+            if len(extract) >= max_sentences:
+                break
+            if per_passage.get(h_idx, 0) >= MAX_PER_PASSAGE:
+                continue
+            norm = sent.lower()[:60]
+            if norm in seen_norm:
+                continue
+            seen_norm.add(norm)
+            per_passage[h_idx] = per_passage.get(h_idx, 0) + 1
+            extract.append({"text": sent, "cite": seen[hits[h_idx]["source_id"]]})
+        if len(extract) >= min(2, max_sentences):
             break
-        if h_idx in used_passages:
-            continue
-        norm = sent.lower()[:60]
-        if norm in seen_norm:
-            continue
-        seen_norm.add(norm)
-        used_passages.add(h_idx)
-        extract.append({"text": sent, "cite": seen[hits[h_idx]["source_id"]]})
 
     result = {
         "query": query,

@@ -1,4 +1,4 @@
-"""CLI: build / ask / eval / serve / corpus."""
+"""CLI: build / ask / eval / serve / corpus / health."""
 import argparse
 import json
 import sys
@@ -79,6 +79,23 @@ def cmd_corpus(_args) -> int:
     return 0
 
 
+def cmd_health(args) -> int:
+    from .health import source_health, summary
+    index = load_index()
+    rows = source_health(index, min_sentences=args.min_sentences)
+    s = summary(rows)
+    if args.json:
+        print(json.dumps({"summary": {k: v for k, v in s.items() if k != "flagged"},
+                          "flagged": s["flagged"]}, ensure_ascii=False, indent=2))
+        return 0
+    print(f"{s['sources']} sources: {s['ok']} ok, {s['thin']} thin, {s['unusable']} unusable\n")
+    for r in s["flagged"]:
+        print(f"{r['status']:<9} {r['source_id']:<28} {r['country']:<22} "
+              f"sentences={r['sentences']:<3} chrome={r['chrome_share']:.0%}  {r['url']}")
+    print("\nthin/unusable sources answer from page chrome; re-fetch them before trusting a quote.")
+    return 0
+
+
 def main(argv=None) -> int:
     argv = list(sys.argv[1:] if argv is None else argv)
     if argv and argv[0] == "eval":
@@ -102,6 +119,10 @@ def main(argv=None) -> int:
     p_serve.add_argument("--port", type=int, default=8000)
     p_serve.set_defaults(fn=cmd_serve)
     sub.add_parser("corpus").set_defaults(fn=cmd_corpus)
+    p_health = sub.add_parser("health", help="flag snapshots too thin to answer from")
+    p_health.add_argument("--min-sentences", type=int, default=3)
+    p_health.add_argument("--json", action="store_true")
+    p_health.set_defaults(fn=cmd_health)
     args = ap.parse_args(argv)
     return args.fn(args)
 
